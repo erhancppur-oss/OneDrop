@@ -12,10 +12,10 @@ A tilt-controlled Android story game by Maximasoft. A raindrop slides down seven
 
 ```
 ./gradlew assembleDebug testDebugUnitTest
-./gradlew bundleRelease -PADMOB_APP_ID=... -PADMOB_BANNER=... -PADMOB_INTER=... -PADMOB_REWARD=...
+./gradlew bundleRelease -PADMOB_APP_ID=... -PADMOB_BANNER=... -PADMOB_INTERSTITIAL=... -PADMOB_REWARDED=...
 ```
 
-Without the `-PADMOB_*` properties, the release build uses Google's test ad IDs. Signing reads `keystore.properties` and the upload keystore (both git-ignored).
+The release build uses the real AdMob IDs of the "One Drop" app; `-PADMOB_*` properties override them. Signing reads `keystore.properties` and the upload keystore (both git-ignored).
 
 Debug builds export the inner activities so that a level can be opened directly:
 `adb shell am start -n com.maximasoft.onedrop/.GameActivity --ei chapter 4 --ei pane 1`

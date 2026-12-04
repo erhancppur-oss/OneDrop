@@ -50,10 +50,10 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             // Real AdMob ids (AdMob > Apps > One Drop). Can be overridden with -PADMOB_* properties.
-            manifestPlaceholders = [admobAppId: (findProperty('ADMOB_APP_ID') ?: TEST_APP)]
-            buildConfigField 'String', 'AD_BANNER', "\"${findProperty('ADMOB_BANNER') ?: TEST_BANNER}\""
-            buildConfigField 'String', 'AD_INTERSTITIAL', "\"${findProperty('ADMOB_INTERSTITIAL') ?: TEST_INTER}\""
-            buildConfigField 'String', 'AD_REWARDED', "\"${findProperty('ADMOB_REWARDED') ?: TEST_REWARD}\""
+            manifestPlaceholders = [admobAppId: (findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-1210933263813150~8794759394')]
+            buildConfigField 'String', 'AD_BANNER', "\"${findProperty('ADMOB_BANNER') ?: 'ca-app-pub-1210933263813150/6403952669'}\""
+            buildConfigField 'String', 'AD_INTERSTITIAL', "\"${findProperty('ADMOB_INTERSTITIAL') ?: 'ca-app-pub-1210933263813150/3026768255'}\""
+            buildConfigField 'String', 'AD_REWARDED', "\"${findProperty('ADMOB_REWARDED') ?: 'ca-app-pub-1210933263813150/2297186695'}\""
             if (keystorePropsFile.exists()) {
                 signingConfig signingConfigs.release
             }
