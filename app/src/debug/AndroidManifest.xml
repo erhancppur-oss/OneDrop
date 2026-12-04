@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- debug builds only: lets adb open any pane / cutscene directly for testing and store screenshots -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity android:name=".GameActivity" android:exported="true" />
+        <activity android:name=".CutsceneActivity" android:exported="true" />
+        <activity android:name=".AboutActivity" android:exported="true" />
+        <activity android:name=".ChaptersActivity" android:exported="true" />
+        <activity android:name=".SettingsActivity" android:exported="true" />
+    </application>
+</manifest>

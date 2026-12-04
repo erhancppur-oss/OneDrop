@@ -1,0 +1,84 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing: keystore.properties (git-ignored) - never commit it.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+// Google's official TEST ad ids (used in debug, and in release until real ids are set)
+def TEST_APP = 'ca-app-pub-3940256099942544~3347511713'
+def TEST_BANNER = 'ca-app-pub-3940256099942544/6300978111'
+def TEST_INTER = 'ca-app-pub-3940256099942544/1033173712'
+def TEST_REWARD = 'ca-app-pub-3940256099942544/5224354917'
+
+android {
+    namespace 'com.maximasoft.onedrop'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.maximasoft.onedrop'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            manifestPlaceholders = [admobAppId: TEST_APP]
+            buildConfigField 'String', 'AD_BANNER', "\"${TEST_BANNER}\""
+            buildConfigField 'String', 'AD_INTERSTITIAL', "\"${TEST_INTER}\""
+            buildConfigField 'String', 'AD_REWARDED', "\"${TEST_REWARD}\""
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Real AdMob ids (AdMob > Apps > One Drop). Can be overridden with -PADMOB_* properties.
+            manifestPlaceholders = [admobAppId: (findProperty('ADMOB_APP_ID') ?: TEST_APP)]
+            buildConfigField 'String', 'AD_BANNER', "\"${findProperty('ADMOB_BANNER') ?: TEST_BANNER}\""
+            buildConfigField 'String', 'AD_INTERSTITIAL', "\"${findProperty('ADMOB_INTERSTITIAL') ?: TEST_INTER}\""
+            buildConfigField 'String', 'AD_REWARDED', "\"${findProperty('ADMOB_REWARDED') ?: TEST_REWARD}\""
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        generateLocaleConfig true
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.gms:play-services-ads:24.4.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+    // newer WorkManager/Room than the one Google Mobile Ads pulls in (fixes release-build crash)
+    implementation 'androidx.work:work-runtime:2.10.0'
+    testImplementation 'junit:junit:4.13.2'
+}

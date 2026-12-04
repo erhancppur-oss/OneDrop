@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- trail on the glass -->
+    <path android:fillColor="#40E1F5FE" android:pathData="M51,22 Q54,30 52,40 L56,40 Q57,30 55,22 Z" />
+    <!-- shadow -->
+    <path android:fillColor="#40000000" android:pathData="M56,34 C66,48 74,58 74,68 A18,18 0,0 1,38 68 C38,58 46,48 56,34 Z" />
+    <!-- the drop -->
+    <path android:pathData="M54,30 C64,44 72,55 72,65 A18,18 0,0 1,36 65 C36,55 44,44 54,30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="50" android:centerY="72" android:gradientRadius="26"
+                android:startColor="#FFB3E5FC" android:centerColor="#FF4FC3F7" android:endColor="#FF0277BD" />
+        </aapt:attr>
+    </path>
+    <!-- caustic glow at the bottom -->
+    <path android:fillColor="#90FFF3E0" android:pathData="M42,72 Q54,82 66,72 Q54,78 42,72 Z" />
+    <!-- highlight -->
+    <path android:fillColor="#E6FFFFFF" android:pathData="M44,56 Q46,46 52,40 Q48,50 48,58 Q46,60 44,56 Z" />
+    <path android:fillColor="#CCFFFFFF" android:pathData="M45,62m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <!-- eyes -->
+    <path android:fillColor="#FF0B2540" android:pathData="M49,64m-2.6,0a2.6,3.4 0,1 1,5.2 0a2.6,3.4 0,1 1,-5.2 0" />
+    <path android:fillColor="#FF0B2540" android:pathData="M60,64m-2.6,0a2.6,3.4 0,1 1,5.2 0a2.6,3.4 0,1 1,-5.2 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M49.8,62.6m-0.9,0a0.9,0.9 0,1 1,1.8 0a0.9,0.9 0,1 1,-1.8 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M60.8,62.6m-0.9,0a0.9,0.9 0,1 1,1.8 0a0.9,0.9 0,1 1,-1.8 0" />
+    <!-- a little smile -->
+    <path android:strokeColor="#FF0B2540" android:strokeWidth="1.4" android:strokeLineCap="round"
+        android:pathData="M51.5,71 Q54.5,73.5 57.5,71" />
+</vector>

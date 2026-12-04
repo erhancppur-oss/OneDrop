@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0B1420</color>
+    <style name="Theme.OneDrop" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#4FC3F7</item>
+        <item name="colorPrimaryDark">#0B1420</item>
+        <item name="colorAccent">#FFD180</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">#0B1420</item>
+        <item name="android:navigationBarColor">#0B1420</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
