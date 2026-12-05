@@ -115,4 +115,20 @@
     <string name="locked">Bloqueado</string>
     <string name="watch_again">Ver o final de novo</string>
     <string name="bus_stop">PONTO</string>
+    <string name="bonus_title">Festa da chuva</string>
+    <string name="challenge">Desafio</string>
+    <string name="goal_collect">Pegue %1$d gotas douradas em %2$d segundos!</string>
+    <string name="goal_grow">Cresça até o tamanho máximo em %1$d segundos!</string>
+    <string name="time_up">Acabou o tempo!</string>
+    <string name="time_up_hint">Quase! Tente de novo.</string>
+    <string name="bonus_complete">Bônus concluído!</string>
+    <string name="narration">Vozes da história</string>
+    <string name="say_1">Preciso trabalhar longe por um tempo. Eu vou voltar, Deniz. Prometo.</string>
+    <string name="say_2">Espere por mim, pequeno. Estou voltando para casa.</string>
+    <string name="say_3">Este é para você, pai. Dá para ver de longe?</string>
+    <string name="say_4">Alô? Deniz… Sim, sou eu. Estou indo para casa.</string>
+    <string name="say_5">Olhe, Deniz. Cada gota de chuva procura o caminho de casa. Igual ao seu pai.</string>
+    <string name="say_6">Estou aqui! Não desista, continue deslizando!</string>
+    <string name="say_7">Vó, olha! O trem! O trem do papai chegou!</string>
+    <string name="say_reunion">Você me encontrou! Eu sabia que ia conseguir.</string>
 </resources>

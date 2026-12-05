@@ -115,4 +115,20 @@
     <string name="locked">Verrouillé</string>
     <string name="watch_again">Revoir la fin</string>
     <string name="bus_stop">ARRÊT</string>
+    <string name="bonus_title">Fête de la pluie</string>
+    <string name="challenge">Défi</string>
+    <string name="goal_collect">Attrape %1$d gouttes dorées en %2$d secondes !</string>
+    <string name="goal_grow">Grandis jusqu’à la taille maximale en %1$d secondes !</string>
+    <string name="time_up">Temps écoulé !</string>
+    <string name="time_up_hint">Presque ! Réessaie.</string>
+    <string name="bonus_complete">Bonus terminé !</string>
+    <string name="narration">Voix de l’histoire</string>
+    <string name="say_1">Je dois travailler loin pendant un moment. Je reviendrai, Deniz. Promis.</string>
+    <string name="say_2">Attends-moi, mon petit. Je rentre à la maison.</string>
+    <string name="say_3">Celui-là, c’est pour toi, papa. Tu le vois de loin ?</string>
+    <string name="say_4">Allô ? Deniz… Oui, c’est moi. Je rentre à la maison.</string>
+    <string name="say_5">Regarde, Deniz. Chaque goutte de pluie cherche le chemin de la maison. Comme ton père.</string>
+    <string name="say_6">Je suis là ! N’abandonne pas, continue de glisser !</string>
+    <string name="say_7">Mamie, regarde ! Le train ! Le train de papa est là !</string>
+    <string name="say_reunion">Tu m’as trouvé ! Je savais que tu y arriverais.</string>
 </resources>

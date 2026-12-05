@@ -115,4 +115,20 @@
     <string name="locked">Terkunci</string>
     <string name="watch_again">Tonton akhir lagi</string>
     <string name="bus_stop">HALTE</string>
+    <string name="bonus_title">Pesta Hujan</string>
+    <string name="challenge">Tantangan</string>
+    <string name="goal_collect">Tangkap %1$d tetes emas dalam %2$d detik!</string>
+    <string name="goal_grow">Tumbuh sampai ukuran penuh dalam %1$d detik!</string>
+    <string name="time_up">Waktu habis!</string>
+    <string name="time_up_hint">Hampir! Coba lagi.</string>
+    <string name="bonus_complete">Bonus selesai!</string>
+    <string name="narration">Suara cerita</string>
+    <string name="say_1">Ayah harus bekerja jauh untuk sementara. Ayah akan kembali, Deniz. Janji.</string>
+    <string name="say_2">Tunggu Ayah, Nak. Ayah pulang.</string>
+    <string name="say_3">Ini untuk Ayah. Ayah bisa lihat dari jauh?</string>
+    <string name="say_4">Halo? Deniz… Ya, ini Ayah. Ayah sedang pulang.</string>
+    <string name="say_5">Lihat, Deniz. Setiap tetes hujan mencari jalan pulang. Sama seperti ayahmu.</string>
+    <string name="say_6">Aku di sini! Jangan menyerah, terus meluncur!</string>
+    <string name="say_7">Nenek, lihat! Keretanya! Kereta Ayah sudah datang!</string>
+    <string name="say_reunion">Kamu menemukanku! Aku tahu kamu pasti bisa.</string>
 </resources>

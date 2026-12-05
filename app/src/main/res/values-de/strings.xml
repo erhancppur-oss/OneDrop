@@ -115,4 +115,20 @@
     <string name="locked">Gesperrt</string>
     <string name="watch_again">Ende noch einmal ansehen</string>
     <string name="bus_stop">HALT</string>
+    <string name="bonus_title">Regenparty</string>
+    <string name="challenge">Herausforderung</string>
+    <string name="goal_collect">Fange %1$d goldene Tropfen in %2$d Sekunden!</string>
+    <string name="goal_grow">Wachse in %1$d Sekunden zur vollen Größe!</string>
+    <string name="time_up">Die Zeit ist um!</string>
+    <string name="time_up_hint">Fast! Versuch es noch einmal.</string>
+    <string name="bonus_complete">Bonus geschafft!</string>
+    <string name="narration">Stimmen der Geschichte</string>
+    <string name="say_1">Ich muss eine Weile weit weg arbeiten. Ich komme zurück, Deniz. Versprochen.</string>
+    <string name="say_2">Warte auf mich, mein Kleiner. Ich komme nach Hause.</string>
+    <string name="say_3">Das ist für dich, Papa. Kannst du es von weit weg sehen?</string>
+    <string name="say_4">Hallo? Deniz … Ja, ich bin’s. Ich bin auf dem Weg nach Hause.</string>
+    <string name="say_5">Schau, Deniz. Jeder Regentropfen sucht seinen Weg nach Hause. Genau wie dein Vater.</string>
+    <string name="say_6">Ich bin hier! Gib nicht auf, rutsch weiter!</string>
+    <string name="say_7">Oma, schau! Der Zug! Papas Zug ist da!</string>
+    <string name="say_reunion">Du hast mich gefunden! Ich wusste es.</string>
 </resources>

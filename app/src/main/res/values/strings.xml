@@ -115,4 +115,20 @@
     <string name="locked">Locked</string>
     <string name="watch_again">Watch the ending again</string>
     <string name="bus_stop">STOP</string>
+    <string name="bonus_title">Rain Party</string>
+    <string name="challenge">Challenge</string>
+    <string name="goal_collect">Catch %1$d golden drops in %2$d seconds!</string>
+    <string name="goal_grow">Grow to full size in %1$d seconds!</string>
+    <string name="time_up">Time\'s up!</string>
+    <string name="time_up_hint">So close! Have another go.</string>
+    <string name="bonus_complete">Bonus complete!</string>
+    <string name="narration">Story voices</string>
+    <string name="say_1">I have to work far away for a while. I\'ll be back, Deniz. I promise.</string>
+    <string name="say_2">Wait for me, little one. I\'m coming home.</string>
+    <string name="say_3">This one is for you, Dad. Can you see it from far away?</string>
+    <string name="say_4">Hello? Deniz… Yes, it\'s me. I\'m on my way home.</string>
+    <string name="say_5">Look, Deniz. Every raindrop is looking for its way home. Just like your father.</string>
+    <string name="say_6">I\'m here! Don\'t give up, keep sliding!</string>
+    <string name="say_7">Grandma, look! The train! Dad\'s train is here!</string>
+    <string name="say_reunion">You found me! I knew you would.</string>
 </resources>

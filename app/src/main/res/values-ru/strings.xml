@@ -115,4 +115,20 @@
     <string name="locked">Закрыто</string>
     <string name="watch_again">Посмотреть финал снова</string>
     <string name="bus_stop">СТОП</string>
+    <string name="bonus_title">Дождевой праздник</string>
+    <string name="challenge">Испытание</string>
+    <string name="goal_collect">Поймай %1$d золотых капель за %2$d секунд!</string>
+    <string name="goal_grow">Вырасти до полного размера за %1$d секунд!</string>
+    <string name="time_up">Время вышло!</string>
+    <string name="time_up_hint">Почти! Попробуй ещё раз.</string>
+    <string name="bonus_complete">Бонус пройден!</string>
+    <string name="narration">Голоса истории</string>
+    <string name="say_1">Мне нужно какое-то время поработать далеко. Я вернусь, Дениз. Обещаю.</string>
+    <string name="say_2">Подожди меня, малыш. Я еду домой.</string>
+    <string name="say_3">Это тебе, папа. Ты видишь это издалека?</string>
+    <string name="say_4">Алло? Дениз… Да, это я. Я еду домой.</string>
+    <string name="say_5">Смотри, Дениз. Каждая капля дождя ищет дорогу домой. Совсем как твой папа.</string>
+    <string name="say_6">Я здесь! Не сдавайся, катись дальше!</string>
+    <string name="say_7">Бабушка, смотри! Поезд! Папин поезд приехал!</string>
+    <string name="say_reunion">Ты нашёл меня! Я знал, что найдёшь.</string>
 </resources>

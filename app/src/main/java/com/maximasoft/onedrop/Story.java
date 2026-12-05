@@ -13,7 +13,11 @@ public final class Story {
     public static final int CUT_REUNION = 17;
     public static final int CUT_FINALE = 8;
 
-    public static int index(int chapter, int pane) { return (chapter - 1) * 3 + (pane - 1); }
+    public static final int PANES = com.maximasoft.onedrop.engine.Levels.PANES;
+    /** progress index of the finale, and of a finished story */
+    public static final int FINALE = 7 * PANES, FINISHED = FINALE + 1;
+
+    public static int index(int chapter, int pane) { return (chapter - 1) * PANES + (pane - 1); }
 
     public static void startOrContinue(Activity a) {
         if (!Prefs.storyStarted()) {
@@ -22,8 +26,8 @@ public final class Story {
             return;
         }
         int p = Prefs.progress();
-        if (p >= 21) { cutscene(a, CUT_FINALE); return; }
-        int c = p / 3 + 1, pane = p % 3 + 1;
+        if (p >= FINALE) { cutscene(a, CUT_FINALE); return; }
+        int c = p / PANES + 1, pane = p % PANES + 1;
         if (pane == 1 && Prefs.lastChapter() != c) cutscene(a, c); else pane(a, c, pane);
     }
 
@@ -48,10 +52,10 @@ public final class Story {
         else if (id >= 1 && id <= 7) pane(a, id, 1);
         else if (id == CUT_DAD_LEAVES) cutscene(a, 2);
         else if (id == CUT_REUNION) {
-            Prefs.reach(21);
+            Prefs.reach(FINALE);
             cutscene(a, CUT_FINALE);
         } else if (id == CUT_FINALE) {
-            Prefs.reach(22);
+            Prefs.reach(FINISHED);
             Intent i = new Intent(a, MainActivity.class);
             i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             a.startActivity(i);
@@ -61,8 +65,8 @@ public final class Story {
 
     /** What comes after a pane was cleared. */
     public static void afterPane(Activity a, int chapter, int pane) {
-        Prefs.reach(Math.min(21, index(chapter, pane) + 1));
-        if (pane < 3) pane(a, chapter, pane + 1);
+        Prefs.reach(Math.min(FINALE, index(chapter, pane) + 1));
+        if (pane < PANES) pane(a, chapter, pane + 1);
         else if (chapter == 1) cutscene(a, CUT_DAD_LEAVES);
         else if (chapter == 7) cutscene(a, CUT_REUNION);
         else cutscene(a, chapter + 1);

@@ -3,13 +3,37 @@ package com.maximasoft.onedrop.engine;
 import java.util.ArrayList;
 import java.util.Random;
 
-/** The story panes: 7 windows x 3 panes, then the finale (a cutscene). */
+/**
+ * The story panes. Every window has five slots: two story panes, a bonus "rain party", the third story pane and a
+ * harder challenge pane (in the train window the challenge comes before Pip, who is always last). Then the finale.
+ */
 public final class Levels {
     public static final int CHAPTERS = 8;          // chapter 8 is the finale (no tilting)
     public static final int PLAYABLE_CHAPTERS = 7;
-    public static final int PANES = 3;
+    public static final int PANES = 5;
+    public static final int BONUS_SLOT = 3;
 
-    public static LevelDef get(int chapter, int pane) {
+    /** @param slot 1..PANES, in the order they are played */
+    public static LevelDef get(int chapter, int slot) {
+        if (chapter < 1 || chapter > PLAYABLE_CHAPTERS) return null;
+        switch (slot) {
+            case 1: return story(chapter, 1);
+            case 2: return story(chapter, 2);
+            case 3: return bonus(chapter);
+            case 4: return chapter == 7 ? hard(chapter) : story(chapter, 3);
+            case 5: return chapter == 7 ? story(chapter, 3) : hard(chapter);
+            default: return null;
+        }
+    }
+
+    public static boolean isBonus(int slot) { return slot == BONUS_SLOT; }
+
+    public static boolean isChallenge(int chapter, int slot) { return slot == (chapter == 7 ? 4 : 5); }
+
+    /** the number shown to players: bonus panes have a star instead */
+    public static String label(int slot) { return slot == BONUS_SLOT ? "\u2605" : String.valueOf(slot < BONUS_SLOT ? slot : slot - 1); }
+
+    private static LevelDef story(int chapter, int pane) {
         switch (chapter * 10 + pane) {
             // ---------------------------------------------------------------- 1. Attic window (tutorial)
             case 11: return new LevelDef(1, 1,
@@ -194,7 +218,7 @@ public final class Levels {
                     "#..........#",
                     "#..........#",
                     "#EE......EE#",
-                    "############").wiper(6, 16, 7.2f, 180, 0, 5.6f, 1.5f)
+                    "############").wiper(6, 16, 7.2f, 180, 0, 5.2f, 1.5f)
                     .hint(LevelDef.HINT_WIPER).friction(1.9f).rain(0.9f);
             case 42: return new LevelDef(4, 2,
                     "############",
@@ -407,7 +431,7 @@ public final class Levels {
                     "#####dd#####",
                     "#..........#",
                     "#.........E#",
-                    "############").wind(-0.3f).hint(LevelDef.HINT_SMALL).rain(0.8f);
+                    "############").wind(-0.33f).hint(LevelDef.HINT_SMALL).rain(0.8f);
             case 73: return new LevelDef(7, 3,
                     "############",
                     "#S.........#",
@@ -428,6 +452,285 @@ public final class Levels {
                     "############").wind(-0.26f).hint(LevelDef.HINT_PIP).rain(0.5f);
             default: return null;
         }
+    }
+
+    /** Harder panes: the window's dangers, combined and sharpened. */
+    private static LevelDef hard(int chapter) {
+        switch (chapter) {
+            case 1: return new LevelDef(1, 3,
+                    "############",
+                    "#S.o....o..#",
+                    "#..........#",
+                    "#.######...#",
+                    "#.o......o.#",
+                    "#........###",
+                    "###.t......#",
+                    "#.....###..#",
+                    "#.o........#",
+                    "#########ff#",
+                    "#..........#",
+                    "#..o....o..#",
+                    "#.###..###.#",
+                    "#..........#",
+                    "####dddd####",
+                    "#..........#",
+                    "#.o......o.#",
+                    "#....EE....#",
+                    "############").fogged().evap(0.01f).challenge().rain(0.7f);
+            case 2: return new LevelDef(2, 3,
+                    "############",
+                    "#S.........#",
+                    "#.o......o.#",
+                    "#####.######",
+                    "#..........#",
+                    "#.o..##..o.#",
+                    "#....##....#",
+                    "#.########.#",
+                    "#..........#",
+                    "#..o....o..#",
+                    "######.#####",
+                    "#..........#",
+                    "#.##.##.##.#",
+                    "#..........#",
+                    "#.o......o.#",
+                    "#.########.#",
+                    "#..........#",
+                    "#...o......#",
+                    "####.#######",
+                    "#..........#",
+                    "#.......EE.#",
+                    "############").bus().evap(0.008f).hint(LevelDef.HINT_SMALL).challenge().rain(0.8f);
+            case 3: return new LevelDef(3, 3,
+                    "############",
+                    "#S...o.....#",
+                    "#..........#",
+                    "#.kkk..h...#",
+                    "#.kkk......#",
+                    "#...o...o..#",
+                    "#h.........#",
+                    "#.....kkkkk#",
+                    "#..t.......#",
+                    "#.......h..#",
+                    "#######ffff#",
+                    "#..........#",
+                    "#.o..h...o.#",
+                    "#..........#",
+                    "#.kkkk.....#",
+                    "#.....h..o.#",
+                    "#.o........#",
+                    "#........h.#",
+                    "#.EE.......#",
+                    "############").fogged().evap(0.02f).challenge().rain(0.6f);
+            case 4: return new LevelDef(4, 3,
+                    "############",
+                    "#S..o...o..#",
+                    "#..........#",
+                    "#.###..###.#",
+                    "#..........#",
+                    "#..o....o..#",
+                    "#..........#",
+                    "###.####.###",
+                    "#..........#",
+                    "#..........#",
+                    "#.##....##.#",
+                    "#..........#",
+                    "#####dd#####",
+                    "#..........#",
+                    "#..........#",
+                    "#..........#",
+                    "#....EE....#",
+                    "############").wiper(3, 17, 6.6f, 180, 15, 4.6f, 1.5f).wiper(9, 17, 6.6f, 180, 15, 4.6f, 1.5f)
+                    .friction(1.9f).challenge().rain(1f);
+            case 5: return new LevelDef(5, 3,
+                    "############",
+                    "#S.........#",
+                    "#.........o#",
+                    "#.#######..#",
+                    "#..........#",
+                    "#..........#",
+                    "#..#########",
+                    "#..........#",
+                    "#.o........#",
+                    "#######.####",
+                    "#..........#",
+                    "#.#.#.#.#..#",
+                    "#..........#",
+                    "##.#.#.#.#.#",
+                    "#..........#",
+                    "#..######..#",
+                    "#..........#",
+                    "#.h......h.#",
+                    "#.....EE...#",
+                    "############").friction(0.4f).evap(0.006f).challenge().rain(0.35f);
+            case 6: return new LevelDef(6, 3,
+                    "############",
+                    "#S..o......#",
+                    "#......o...#",
+                    "#.######...#",
+                    "#..........#",
+                    "#..o.......#",
+                    "#...########",
+                    "#..........#",
+                    "#..........#",
+                    "#..........#",
+                    "#######....#",
+                    "#..........#",
+                    "#.....o....#",
+                    "#####dd#####",
+                    "#..........#",
+                    "#..........#",
+                    "#..........#",
+                    "#....#######",
+                    "#..........#",
+                    "#..o.......#",
+                    "#..........#",
+                    "######..####",
+                    "#..........#",
+                    "#..........#",
+                    "#..........#",
+                    "#.EE....EE.#",
+                    "############").cleaner(8.5f, 2.2f, 9.8f, 3.2f, 4.6f, 0).cleaner(15.5f, 2.2f, 9.8f, 3.2f, 4.2f, 2f)
+                    .cleaner(23.5f, 2.2f, 9.8f, 3.2f, 4.8f, 1f).friction(1.2f).challenge().rain(0.9f);
+            default: return new LevelDef(7, 2,
+                    "############",
+                    "#.........S#",
+                    "#..........#",
+                    "#..######..#",
+                    "#..........#",
+                    "#.o......o.#",
+                    "#######....#",
+                    "#..........#",
+                    "#....x.....#",
+                    "#..........#",
+                    "#....#######",
+                    "#..........#",
+                    "#.o.....o..#",
+                    "#..#########",
+                    "#..........#",
+                    "#.......h..#",
+                    "#######....#",
+                    "#..........#",
+                    "#.o........#",
+                    "#....#######",
+                    "#..........#",
+                    "#........EE#",
+                    "############").wind(-0.32f).evap(0.008f).challenge().rain(0.9f);
+        }
+    }
+
+    /** Rain parties: no exit and no danger, just a goal and a timer. */
+    private static LevelDef bonus(int chapter) {
+        LevelDef d;
+        switch (chapter) {
+            case 1: d = new LevelDef(1, 2,
+                    "############",
+                    "#..........#",
+                    "#.*..S...*.#",
+                    "#..........#",
+                    "#..###..*..#",
+                    "#.*........#",
+                    "#......###.#",
+                    "#..*.......#",
+                    "#.###....*.#",
+                    "#..........#",
+                    "#.*...##...#",
+                    "#.......*..#",
+                    "#..........#",
+                    "############").collect(12, 60).spawn(0.9f, 5); break;
+            case 2: d = new LevelDef(2, 2,
+                    "############",
+                    "#....S.....#",
+                    "#..o....o..#",
+                    "#..........#",
+                    "#.##....##.#",
+                    "#....o.....#",
+                    "#..........#",
+                    "#o...##...o#",
+                    "#..........#",
+                    "#.##....##.#",
+                    "#...o..o...#",
+                    "#..........#",
+                    "#..........#",
+                    "############").bus().grow(3.5f, 60).spawn(0.8f, 6); break;
+            case 3: d = new LevelDef(3, 2,
+                    "############",
+                    "#.*..S...*.#",
+                    "#..........#",
+                    "#.kk..h.kk.#",
+                    "#..*.....*.#",
+                    "#..........#",
+                    "#*...kk...*#",
+                    "#..........#",
+                    "#.h..*..h..#",
+                    "#..........#",
+                    "#.*kk..kk*.#",
+                    "#..........#",
+                    "#....*.....#",
+                    "############").fogged().collect(16, 60).spawn(0.8f, 6); break;
+            case 4: d = new LevelDef(4, 2,
+                    "############",
+                    "#S...o.....#",
+                    "#..........#",
+                    "#.##.o..##.#",
+                    "#..........#",
+                    "#o...##...o#",
+                    "#..........#",
+                    "#..##..##..#",
+                    "#.o......o.#",
+                    "#..........#",
+                    "#.##....##.#",
+                    "#....o.....#",
+                    "#..........#",
+                    "############").friction(1.9f).evap(0.03f).grow(4f, 55).spawn(0.7f, 6); break;
+            case 5: d = new LevelDef(5, 2,
+                    "############",
+                    "#....S..*..#",
+                    "#.*........#",
+                    "#....##..*.#",
+                    "#..*.......#",
+                    "#.##....##.#",
+                    "#.....*....#",
+                    "#*.........#",
+                    "#...##..##.#",
+                    "#.*......*.#",
+                    "#..........#",
+                    "#....*.....#",
+                    "#..........#",
+                    "############").friction(0.5f).collect(16, 55).spawn(0.8f, 6); break;
+            case 6: d = new LevelDef(6, 2,
+                    "############",
+                    "#S.........#",
+                    "#...o...o..#",
+                    "#.###..###.#",
+                    "#..........#",
+                    "#o...##...o#",
+                    "#..........#",
+                    "#.###..###.#",
+                    "#....o.....#",
+                    "#..........#",
+                    "#o...##...o#",
+                    "#..........#",
+                    "#.###..###.#",
+                    "#...o...o..#",
+                    "#..........#",
+                    "############").friction(1.2f).evap(0.04f).grow(4.5f, 60).spawn(0.6f, 7); break;
+            default: d = new LevelDef(7, 2,
+                    "############",
+                    "#.*.....S..#",
+                    "#......*...#",
+                    "#.*..##....#",
+                    "#.......*..#",
+                    "#..*.......#",
+                    "#.....##.*.#",
+                    "#.*........#",
+                    "#....*.....#",
+                    "#.##....*..#",
+                    "#..........#",
+                    "#...*...*..#",
+                    "#..........#",
+                    "############").wind(-0.25f).collect(20, 60).spawn(0.7f, 7); break;
+        }
+        return d.rain(0.6f);
     }
 
     /** An endless, calm glass for relax mode. */

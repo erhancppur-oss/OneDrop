@@ -115,4 +115,20 @@
     <string name="locked">未解锁</string>
     <string name="watch_again">再看一次结局</string>
     <string name="bus_stop">到站</string>
+    <string name="bonus_title">雨滴派对</string>
+    <string name="challenge">挑战</string>
+    <string name="goal_collect">在%2$d秒内抓住%1$d颗金色水滴！</string>
+    <string name="goal_grow">在%1$d秒内长到最大！</string>
+    <string name="time_up">时间到！</string>
+    <string name="time_up_hint">差一点！再试一次。</string>
+    <string name="bonus_complete">奖励关完成！</string>
+    <string name="narration">故事配音</string>
+    <string name="say_1">我得去很远的地方工作一段时间。我会回来的，德尼兹。我保证。</string>
+    <string name="say_2">等着我，小家伙。我这就回家。</string>
+    <string name="say_3">这是送给你的，爸爸。你在远处能看见吗？</string>
+    <string name="say_4">喂？德尼兹……对，是我。我在回家的路上。</string>
+    <string name="say_5">看，德尼兹。每一滴雨都在寻找回家的路。就像你爸爸一样。</string>
+    <string name="say_6">我在这儿！别放弃，继续滑！</string>
+    <string name="say_7">奶奶，快看！火车！爸爸的火车到了！</string>
+    <string name="say_reunion">你找到我了！我就知道你会的。</string>
 </resources>

@@ -17,6 +17,7 @@ public class App extends Application {
     public void onCreate() {
         super.onCreate();
         Prefs.init(this);
+        com.maximasoft.onedrop.audio.Narrator.init(this);
         // audio keeps playing across screens and stops when the app goes to the background
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override public void onActivityStarted(Activity a) {

@@ -851,6 +851,183 @@ FOLDERS = {'en': 'values', 'tr': 'values-tr', 'es': 'values-es', 'pt': 'values-p
            'zh': 'values-zh', 'id': 'values-in'}
 
 
+# ---- v1.1: bonus panes, challenge panes, spoken dialogue -------------------------------------------
+KEYS += ['bonus_title', 'challenge', 'goal_collect', 'goal_grow', 'time_up', 'time_up_hint', 'bonus_complete', 'narration',
+         'say_1', 'say_2', 'say_3', 'say_4', 'say_5', 'say_6', 'say_7', 'say_reunion']
+
+NEW = {}
+NEW['en'] = dict(
+ bonus_title='Rain Party', challenge='Challenge', goal_collect='Catch %1$d golden drops in %2$d seconds!',
+ goal_grow='Grow to full size in %1$d seconds!', time_up="Time's up!", time_up_hint='So close! Have another go.',
+ bonus_complete='Bonus complete!', narration='Story voices',
+ say_1="I have to work far away for a while. I'll be back, Deniz. I promise.",
+ say_2="Wait for me, little one. I'm coming home.",
+ say_3='This one is for you, Dad. Can you see it from far away?',
+ say_4="Hello? Deniz… Yes, it's me. I'm on my way home.",
+ say_5='Look, Deniz. Every raindrop is looking for its way home. Just like your father.',
+ say_6="I'm here! Don't give up, keep sliding!",
+ say_7="Grandma, look! The train! Dad's train is here!",
+ say_reunion='You found me! I knew you would.')
+NEW['tr'] = dict(
+ bonus_title='Yağmur Şenliği', challenge='Zorlu', goal_collect='%2$d saniyede %1$d altın damla yakala!',
+ goal_grow='%1$d saniyede tam boya ulaş!', time_up='Süre doldu!', time_up_hint='Çok yaklaştın! Bir daha dene.',
+ bonus_complete='Bonus tamamlandı!', narration='Hikâye sesleri',
+ say_1='Bir süre uzakta çalışmam gerek. Döneceğim Deniz, söz veriyorum.',
+ say_2='Bekle beni küçüğüm. Eve geliyorum.',
+ say_3='Bu senin için baba. Uzaktan görebiliyor musun?',
+ say_4='Alo? Deniz… Evet, benim. Eve geliyorum.',
+ say_5='Bak Deniz. Her yağmur damlası evinin yolunu arar. Tıpkı baban gibi.',
+ say_6='Buradayım! Pes etme, kaymaya devam et!',
+ say_7='Büyükanne bak! Tren! Babamın treni geldi!',
+ say_reunion='Beni buldun! Bulacağını biliyordum.')
+NEW['es'] = dict(
+ bonus_title='Fiesta de lluvia', challenge='Desafío', goal_collect='¡Atrapa %1$d gotas doradas en %2$d segundos!',
+ goal_grow='¡Crece hasta el tamaño máximo en %1$d segundos!', time_up='¡Se acabó el tiempo!', time_up_hint='¡Casi! Inténtalo otra vez.',
+ bonus_complete='¡Bonus completado!', narration='Voces de la historia',
+ say_1='Tengo que trabajar lejos por un tiempo. Volveré, Deniz. Te lo prometo.',
+ say_2='Espérame, pequeño. Vuelvo a casa.',
+ say_3='Este es para ti, papá. ¿Lo ves desde lejos?',
+ say_4='¿Hola? Deniz… Sí, soy yo. Voy de camino a casa.',
+ say_5='Mira, Deniz. Cada gota de lluvia busca el camino a casa. Igual que tu padre.',
+ say_6='¡Estoy aquí! ¡No te rindas, sigue deslizándote!',
+ say_7='¡Abuela, mira! ¡El tren! ¡Ha llegado el tren de papá!',
+ say_reunion='¡Me encontraste! Sabía que lo harías.')
+NEW['pt'] = dict(
+ bonus_title='Festa da chuva', challenge='Desafio', goal_collect='Pegue %1$d gotas douradas em %2$d segundos!',
+ goal_grow='Cresça até o tamanho máximo em %1$d segundos!', time_up='Acabou o tempo!', time_up_hint='Quase! Tente de novo.',
+ bonus_complete='Bônus concluído!', narration='Vozes da história',
+ say_1='Preciso trabalhar longe por um tempo. Eu vou voltar, Deniz. Prometo.',
+ say_2='Espere por mim, pequeno. Estou voltando para casa.',
+ say_3='Este é para você, pai. Dá para ver de longe?',
+ say_4='Alô? Deniz… Sim, sou eu. Estou indo para casa.',
+ say_5='Olhe, Deniz. Cada gota de chuva procura o caminho de casa. Igual ao seu pai.',
+ say_6='Estou aqui! Não desista, continue deslizando!',
+ say_7='Vó, olha! O trem! O trem do papai chegou!',
+ say_reunion='Você me encontrou! Eu sabia que ia conseguir.')
+NEW['fr'] = dict(
+ bonus_title='Fête de la pluie', challenge='Défi', goal_collect='Attrape %1$d gouttes dorées en %2$d secondes !',
+ goal_grow='Grandis jusqu’à la taille maximale en %1$d secondes !', time_up='Temps écoulé !', time_up_hint='Presque ! Réessaie.',
+ bonus_complete='Bonus terminé !', narration='Voix de l’histoire',
+ say_1='Je dois travailler loin pendant un moment. Je reviendrai, Deniz. Promis.',
+ say_2='Attends-moi, mon petit. Je rentre à la maison.',
+ say_3='Celui-là, c’est pour toi, papa. Tu le vois de loin ?',
+ say_4='Allô ? Deniz… Oui, c’est moi. Je rentre à la maison.',
+ say_5='Regarde, Deniz. Chaque goutte de pluie cherche le chemin de la maison. Comme ton père.',
+ say_6='Je suis là ! N’abandonne pas, continue de glisser !',
+ say_7='Mamie, regarde ! Le train ! Le train de papa est là !',
+ say_reunion='Tu m’as trouvé ! Je savais que tu y arriverais.')
+NEW['de'] = dict(
+ bonus_title='Regenparty', challenge='Herausforderung', goal_collect='Fange %1$d goldene Tropfen in %2$d Sekunden!',
+ goal_grow='Wachse in %1$d Sekunden zur vollen Größe!', time_up='Die Zeit ist um!', time_up_hint='Fast! Versuch es noch einmal.',
+ bonus_complete='Bonus geschafft!', narration='Stimmen der Geschichte',
+ say_1='Ich muss eine Weile weit weg arbeiten. Ich komme zurück, Deniz. Versprochen.',
+ say_2='Warte auf mich, mein Kleiner. Ich komme nach Hause.',
+ say_3='Das ist für dich, Papa. Kannst du es von weit weg sehen?',
+ say_4='Hallo? Deniz … Ja, ich bin’s. Ich bin auf dem Weg nach Hause.',
+ say_5='Schau, Deniz. Jeder Regentropfen sucht seinen Weg nach Hause. Genau wie dein Vater.',
+ say_6='Ich bin hier! Gib nicht auf, rutsch weiter!',
+ say_7='Oma, schau! Der Zug! Papas Zug ist da!',
+ say_reunion='Du hast mich gefunden! Ich wusste es.')
+NEW['it'] = dict(
+ bonus_title='Festa della pioggia', challenge='Sfida', goal_collect='Prendi %1$d gocce d’oro in %2$d secondi!',
+ goal_grow='Cresci fino alla massima grandezza in %1$d secondi!', time_up='Tempo scaduto!', time_up_hint='Quasi! Riprova.',
+ bonus_complete='Bonus completato!', narration='Voci della storia',
+ say_1='Devo lavorare lontano per un po’. Tornerò, Deniz. Te lo prometto.',
+ say_2='Aspettami, piccolo. Sto tornando a casa.',
+ say_3='Questo è per te, papà. Lo vedi da lontano?',
+ say_4='Pronto? Deniz… Sì, sono io. Sto tornando a casa.',
+ say_5='Guarda, Deniz. Ogni goccia di pioggia cerca la strada di casa. Proprio come tuo padre.',
+ say_6='Sono qui! Non arrenderti, continua a scivolare!',
+ say_7='Nonna, guarda! Il treno! È arrivato il treno di papà!',
+ say_reunion='Mi hai trovato! Sapevo che ce l’avresti fatta.')
+NEW['ru'] = dict(
+ bonus_title='Дождевой праздник', challenge='Испытание', goal_collect='Поймай %1$d золотых капель за %2$d секунд!',
+ goal_grow='Вырасти до полного размера за %1$d секунд!', time_up='Время вышло!', time_up_hint='Почти! Попробуй ещё раз.',
+ bonus_complete='Бонус пройден!', narration='Голоса истории',
+ say_1='Мне нужно какое-то время поработать далеко. Я вернусь, Дениз. Обещаю.',
+ say_2='Подожди меня, малыш. Я еду домой.',
+ say_3='Это тебе, папа. Ты видишь это издалека?',
+ say_4='Алло? Дениз… Да, это я. Я еду домой.',
+ say_5='Смотри, Дениз. Каждая капля дождя ищет дорогу домой. Совсем как твой папа.',
+ say_6='Я здесь! Не сдавайся, катись дальше!',
+ say_7='Бабушка, смотри! Поезд! Папин поезд приехал!',
+ say_reunion='Ты нашёл меня! Я знал, что найдёшь.')
+NEW['ar'] = dict(
+ bonus_title='حفلة المطر', challenge='تحدٍّ', goal_collect='التقط %1$d قطرة ذهبية في %2$d ثانية!',
+ goal_grow='اكبر حتى الحجم الكامل في %1$d ثانية!', time_up='انتهى الوقت!', time_up_hint='اقتربت كثيرًا! حاول مرة أخرى.',
+ bonus_complete='اكتملت المكافأة!', narration='أصوات القصة',
+ say_1='عليّ أن أعمل بعيدًا لبعض الوقت. سأعود يا دنيز. أعدك.',
+ say_2='انتظرني يا صغيري. أنا عائد إلى البيت.',
+ say_3='هذه لك يا أبي. هل تراها من بعيد؟',
+ say_4='ألو؟ دنيز… نعم، أنا. أنا في طريقي إلى البيت.',
+ say_5='انظر يا دنيز. كل قطرة مطر تبحث عن طريقها إلى البيت. تمامًا مثل أبيك.',
+ say_6='أنا هنا! لا تستسلم، واصل الانزلاق!',
+ say_7='جدتي، انظري! القطار! وصل قطار أبي!',
+ say_reunion='وجدتني! كنت أعرف أنك ستفعل.')
+NEW['hi'] = dict(
+ bonus_title='बारिश की पार्टी', challenge='चुनौती', goal_collect='%2$d सेकंड में %1$d सुनहरी बूँदें पकड़ो!',
+ goal_grow='%1$d सेकंड में पूरे आकार तक बढ़ो!', time_up='समय खत्म!', time_up_hint='बस थोड़ा सा! फिर से कोशिश करो।',
+ bonus_complete='बोनस पूरा!', narration='कहानी की आवाज़ें',
+ say_1='मुझे कुछ समय के लिए दूर काम करना है। मैं लौटूँगा, देनिज़। वादा है।',
+ say_2='मेरा इंतज़ार करना, मेरे छोटे। मैं घर आ रहा हूँ।',
+ say_3='यह आपके लिए है, पापा। क्या आप इसे दूर से देख सकते हैं?',
+ say_4='हैलो? देनिज़… हाँ, मैं ही हूँ। मैं घर आ रहा हूँ।',
+ say_5='देखो देनिज़। हर बारिश की बूँद अपने घर का रास्ता ढूँढती है। बिल्कुल तुम्हारे पापा की तरह।',
+ say_6='मैं यहाँ हूँ! हार मत मानो, फिसलते रहो!',
+ say_7='दादी, देखो! ट्रेन! पापा की ट्रेन आ गई!',
+ say_reunion='तुमने मुझे ढूँढ लिया! मुझे पता था तुम ढूँढ लोगे।')
+NEW['ja'] = dict(
+ bonus_title='雨のパーティー', challenge='チャレンジ', goal_collect='%2$d秒で金色のしずくを%1$d個つかまえよう！',
+ goal_grow='%1$d秒でいちばん大きくなろう！', time_up='時間切れ！', time_up_hint='おしい！もう一度。',
+ bonus_complete='ボーナスクリア！', narration='ものがたりの声',
+ say_1='しばらく遠くで働かなきゃいけないんだ。必ず帰るよ、デニズ。約束だ。',
+ say_2='待っててくれ、ぼうや。今、帰るからな。',
+ say_3='これ、パパにだよ。遠くから見える？',
+ say_4='もしもし？デニズ…ああ、パパだよ。今、帰るところだ。',
+ say_5='ごらん、デニズ。雨のしずくはみんな、おうちへの道をさがしているの。あなたのお父さんみたいにね。',
+ say_6='ここだよ！あきらめないで、すべり続けて！',
+ say_7='おばあちゃん、見て！電車だ！パパの電車が来た！',
+ say_reunion='見つけてくれた！きっと来てくれると思ってた。')
+NEW['ko'] = dict(
+ bonus_title='빗방울 파티', challenge='도전', goal_collect='%2$d초 안에 황금 물방울 %1$d개를 잡아라!',
+ goal_grow='%1$d초 안에 최대 크기로 자라라!', time_up='시간 종료!', time_up_hint='아깝다! 다시 해 보자.',
+ bonus_complete='보너스 완료!', narration='이야기 목소리',
+ say_1='한동안 먼 곳에서 일해야 해. 꼭 돌아올게, 데니즈. 약속해.',
+ say_2='기다려 줘, 우리 아가. 아빠가 집에 갈게.',
+ say_3='이건 아빠 거야. 멀리서도 보여요?',
+ say_4='여보세요? 데니즈… 그래, 아빠야. 지금 집에 가는 중이야.',
+ say_5='봐라, 데니즈. 빗방울은 모두 집으로 가는 길을 찾는단다. 네 아빠처럼.',
+ say_6='나 여기 있어! 포기하지 마, 계속 미끄러져!',
+ say_7='할머니, 보세요! 기차예요! 아빠 기차가 왔어요!',
+ say_reunion='나를 찾았구나! 찾을 줄 알았어.')
+NEW['zh'] = dict(
+ bonus_title='雨滴派对', challenge='挑战', goal_collect='在%2$d秒内抓住%1$d颗金色水滴！',
+ goal_grow='在%1$d秒内长到最大！', time_up='时间到！', time_up_hint='差一点！再试一次。',
+ bonus_complete='奖励关完成！', narration='故事配音',
+ say_1='我得去很远的地方工作一段时间。我会回来的，德尼兹。我保证。',
+ say_2='等着我，小家伙。我这就回家。',
+ say_3='这是送给你的，爸爸。你在远处能看见吗？',
+ say_4='喂？德尼兹……对，是我。我在回家的路上。',
+ say_5='看，德尼兹。每一滴雨都在寻找回家的路。就像你爸爸一样。',
+ say_6='我在这儿！别放弃，继续滑！',
+ say_7='奶奶，快看！火车！爸爸的火车到了！',
+ say_reunion='你找到我了！我就知道你会的。')
+NEW['id'] = dict(
+ bonus_title='Pesta Hujan', challenge='Tantangan', goal_collect='Tangkap %1$d tetes emas dalam %2$d detik!',
+ goal_grow='Tumbuh sampai ukuran penuh dalam %1$d detik!', time_up='Waktu habis!', time_up_hint='Hampir! Coba lagi.',
+ bonus_complete='Bonus selesai!', narration='Suara cerita',
+ say_1='Ayah harus bekerja jauh untuk sementara. Ayah akan kembali, Deniz. Janji.',
+ say_2='Tunggu Ayah, Nak. Ayah pulang.',
+ say_3='Ini untuk Ayah. Ayah bisa lihat dari jauh?',
+ say_4='Halo? Deniz… Ya, ini Ayah. Ayah sedang pulang.',
+ say_5='Lihat, Deniz. Setiap tetes hujan mencari jalan pulang. Sama seperti ayahmu.',
+ say_6='Aku di sini! Jangan menyerah, terus meluncur!',
+ say_7='Nenek, lihat! Keretanya! Kereta Ayah sudah datang!',
+ say_reunion='Kamu menemukanku! Aku tahu kamu pasti bisa.')
+for _lang, _d in NEW.items():
+    T[_lang].update(_d)
+
+
 def esc(s):
     s = s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     s = s.replace('\\', '\\\\').replace("'", "\\'").replace('"', '\\"')

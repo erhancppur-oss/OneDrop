@@ -414,6 +414,10 @@ public final class GameRenderer {
             case World.EV_PICKUP:
                 burst(P_RING, e.x, e.y, 1, 0x77E1F5FE, 0.6f);
                 break;
+            case World.EV_GOLD:
+                burst(P_RING, e.x, e.y, 1, 0xCCFFD54F, 0.8f);
+                burst(P_SPARK, e.x, e.y, 10, 0xFFFFE082, 0.3f);
+                break;
             case World.EV_SPLIT:
                 burst(P_SPLASH, e.x, e.y, 10, 0xCCB3E5FC, 0.14f);
                 shake = Math.max(shake, 6);
@@ -810,8 +814,28 @@ public final class GameRenderer {
     private void drawPickups(Canvas c) {
         for (World.Pickup q : world.pickups) {
             if (!q.alive) continue;
-            float r = 0.3f * (float) Math.sqrt(q.mass) * 1.0f;
+            // new droplets splash onto the glass
+            float pop = q.age >= 0.35f ? 1 : (float) Math.sin(q.age / 0.35f * Math.PI * 0.75) / 0.7071f;
+            if (pop <= 0.01f) continue;
+            float r = 0.3f * (float) Math.sqrt(q.mass) * pop;
             float bob = (float) Math.sin(time * 2 + q.phase) * 0.015f;
+            if (q.gold) {
+                float tw = 0.5f + 0.5f * (float) Math.sin(time * 5 + q.phase * 3);
+                p.setShader(new RadialGradient(q.x, q.y + bob, r * 2.6f, 0x66FFD54F, 0x00FFD54F, Shader.TileMode.CLAMP));
+                c.drawCircle(q.x, q.y + bob, r * 2.6f, p);
+                p.setShader(new RadialGradient(q.x - r * 0.2f, q.y + r * 0.2f + bob, r * 1.2f,
+                        new int[]{0xFFFFF8E1, 0xEEFFC107, 0xFFB26A00}, new float[]{0, 0.55f, 1}, Shader.TileMode.CLAMP));
+                c.drawCircle(q.x, q.y + bob, r, p);
+                p.setShader(null);
+                p.setColor(0xFFFFFFFF);
+                c.drawCircle(q.x - r * 0.35f, q.y - r * 0.38f + bob, r * 0.24f, p);
+                // a little twinkle
+                p.setColor(((int) (255 * tw) << 24) | 0xFFFFFF);
+                float sz = r * (0.9f + tw * 0.6f), th = r * 0.09f, kx = q.x + r * 0.6f, ky = q.y - r * 0.7f + bob;
+                c.drawRect(kx - sz / 2, ky - th, kx + sz / 2, ky + th, p);
+                c.drawRect(kx - th, ky - sz / 2, kx + th, ky + sz / 2, p);
+                continue;
+            }
             p.setAlpha(255);
             p.setShader(new RadialGradient(q.x + r * 0.15f, q.y + r * 0.3f + bob, r * 1.1f, 0x55000000, 0x00000000, Shader.TileMode.CLAMP));
             c.drawCircle(q.x + r * 0.15f, q.y + r * 0.3f + bob, r * 1.1f, p);

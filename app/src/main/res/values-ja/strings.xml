@@ -115,4 +115,20 @@
     <string name="locked">ロック中</string>
     <string name="watch_again">エンディングをもう一度</string>
     <string name="bus_stop">停留所</string>
+    <string name="bonus_title">雨のパーティー</string>
+    <string name="challenge">チャレンジ</string>
+    <string name="goal_collect">%2$d秒で金色のしずくを%1$d個つかまえよう！</string>
+    <string name="goal_grow">%1$d秒でいちばん大きくなろう！</string>
+    <string name="time_up">時間切れ！</string>
+    <string name="time_up_hint">おしい！もう一度。</string>
+    <string name="bonus_complete">ボーナスクリア！</string>
+    <string name="narration">ものがたりの声</string>
+    <string name="say_1">しばらく遠くで働かなきゃいけないんだ。必ず帰るよ、デニズ。約束だ。</string>
+    <string name="say_2">待っててくれ、ぼうや。今、帰るからな。</string>
+    <string name="say_3">これ、パパにだよ。遠くから見える？</string>
+    <string name="say_4">もしもし？デニズ…ああ、パパだよ。今、帰るところだ。</string>
+    <string name="say_5">ごらん、デニズ。雨のしずくはみんな、おうちへの道をさがしているの。あなたのお父さんみたいにね。</string>
+    <string name="say_6">ここだよ！あきらめないで、すべり続けて！</string>
+    <string name="say_7">おばあちゃん、見て！電車だ！パパの電車が来た！</string>
+    <string name="say_reunion">見つけてくれた！きっと来てくれると思ってた。</string>
 </resources>

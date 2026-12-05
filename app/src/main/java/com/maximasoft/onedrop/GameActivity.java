@@ -66,8 +66,15 @@ public class GameActivity extends AppCompatActivity implements SensorEventListen
             sub = new java.text.SimpleDateFormat("d MMMM", java.util.Locale.getDefault()).format(new java.util.Date());
         } else {
             def = Levels.get(chapter, pane);
-            title = getString(Story.titleRes(chapter));
-            sub = getString(R.string.pane_n, pane);
+            if (def == null) { finish(); return; }
+            if (Levels.isBonus(pane)) {
+                title = "★ " + getString(R.string.bonus_title) + " ★";
+                sub = getString(Story.titleRes(chapter));
+            } else {
+                title = getString(Story.titleRes(chapter));
+                sub = getString(R.string.pane_n, Integer.parseInt(Levels.label(pane)));
+                if (def.challenge) sub += "  ·  " + getString(R.string.challenge);
+            }
             Prefs.setLast(chapter, pane);
         }
 
@@ -76,7 +83,8 @@ public class GameActivity extends AppCompatActivity implements SensorEventListen
         view.setListener(this);
         view.title = title;
         view.subtitle = sub;
-        view.hint = hintText(def.hint);
+        view.hint = def.goal == LevelDef.GOAL_COLLECT ? getString(R.string.goal_collect, (int) def.goalTarget, (int) def.timeLimit)
+                : def.goal == LevelDef.GOAL_GROW ? getString(R.string.goal_grow, (int) def.timeLimit) : hintText(def.hint);
         root.addView(view);
         setContentView(root);
 
@@ -93,7 +101,7 @@ public class GameActivity extends AppCompatActivity implements SensorEventListen
         a.duck(1);
         a.setRain(0.35f + 0.5f * def.rain);
         a.setInterior(kind == KIND_STORY ? Story.interior(chapter) : Synth.I_ROOM, chapter == 5 ? 0.9f : 0.55f);
-        if (kind == KIND_STORY && pane == 3) a.prepare(Story.mood(Math.min(8, chapter + 1)));
+        if (kind == KIND_STORY && pane == Levels.PANES) a.prepare(Story.mood(Math.min(8, chapter + 1)));
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
@@ -199,7 +207,8 @@ public class GameActivity extends AppCompatActivity implements SensorEventListen
             return;
         }
         Prefs.setFails(chapter, pane, 0);
-        String head = pane == 3 ? getString(R.string.window_complete) : getString(R.string.pane_complete);
+        String head = pane == Levels.PANES ? getString(R.string.window_complete)
+                : Levels.isBonus(pane) ? getString(R.string.bonus_complete) : getString(R.string.pane_complete);
         if (w.reunion) {
             // straight into the reunion: no panel, no ad in this moment
             Story.afterPane(this, chapter, pane);
@@ -211,11 +220,11 @@ public class GameActivity extends AppCompatActivity implements SensorEventListen
 
     @Override
     public void onLost(World w) {
-        boolean wiped = w.lostReason == World.LOST_WIPED;
+        boolean wiped = w.lostReason == World.LOST_WIPED, time = w.lostReason == World.LOST_TIME;
         int fails = Prefs.fails(chapter, pane) + 1;
         if (kind == KIND_STORY) Prefs.setFails(chapter, pane, fails);
-        String head = getString(wiped ? R.string.wiped : R.string.evaporated);
-        String sub = getString(wiped ? R.string.lost_hint_wiped : R.string.lost_hint_evap);
+        String head = getString(time ? R.string.time_up : wiped ? R.string.wiped : R.string.evaporated);
+        String sub = getString(time ? R.string.time_up_hint : wiped ? R.string.lost_hint_wiped : R.string.lost_hint_evap);
         boolean offerSkip = kind == KIND_STORY && fails >= 3 && AdManager.rewardedReady();
         if (offerSkip) {
             showPanel(head, sub, new String[]{getString(R.string.retry), getString(R.string.skip_ad)},

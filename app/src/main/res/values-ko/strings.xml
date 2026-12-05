@@ -115,4 +115,20 @@
     <string name="locked">잠김</string>
     <string name="watch_again">엔딩 다시 보기</string>
     <string name="bus_stop">정류장</string>
+    <string name="bonus_title">빗방울 파티</string>
+    <string name="challenge">도전</string>
+    <string name="goal_collect">%2$d초 안에 황금 물방울 %1$d개를 잡아라!</string>
+    <string name="goal_grow">%1$d초 안에 최대 크기로 자라라!</string>
+    <string name="time_up">시간 종료!</string>
+    <string name="time_up_hint">아깝다! 다시 해 보자.</string>
+    <string name="bonus_complete">보너스 완료!</string>
+    <string name="narration">이야기 목소리</string>
+    <string name="say_1">한동안 먼 곳에서 일해야 해. 꼭 돌아올게, 데니즈. 약속해.</string>
+    <string name="say_2">기다려 줘, 우리 아가. 아빠가 집에 갈게.</string>
+    <string name="say_3">이건 아빠 거야. 멀리서도 보여요?</string>
+    <string name="say_4">여보세요? 데니즈… 그래, 아빠야. 지금 집에 가는 중이야.</string>
+    <string name="say_5">봐라, 데니즈. 빗방울은 모두 집으로 가는 길을 찾는단다. 네 아빠처럼.</string>
+    <string name="say_6">나 여기 있어! 포기하지 마, 계속 미끄러져!</string>
+    <string name="say_7">할머니, 보세요! 기차예요! 아빠 기차가 왔어요!</string>
+    <string name="say_reunion">나를 찾았구나! 찾을 줄 알았어.</string>
 </resources>

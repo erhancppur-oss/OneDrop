@@ -6,10 +6,10 @@ import java.util.Random;
 /** Physics and rules of one pane of glass. Units: grid cells, seconds. Y grows downwards. */
 public final class World {
     public static final int PLAYING = 0, WON = 1, LOST = 2;
-    public static final int LOST_EVAPORATED = 1, LOST_WIPED = 2;
+    public static final int LOST_EVAPORATED = 1, LOST_WIPED = 2, LOST_TIME = 3;
 
     public static final int EV_MERGE = 1, EV_PICKUP = 2, EV_SPLIT = 3, EV_DUST = 4, EV_EVAP = 5, EV_WIPED = 6,
-            EV_WIN = 7, EV_PAD = 8, EV_GATE = 9, EV_FOG = 10, EV_BUMP = 11, EV_REUNION = 12, EV_JOLT = 13, EV_WRAP = 14;
+            EV_WIN = 7, EV_PAD = 8, EV_GATE = 9, EV_FOG = 10, EV_BUMP = 11, EV_REUNION = 12, EV_JOLT = 13, EV_WRAP = 14, EV_GOLD = 15;
 
     /** acceleration at full tilt (cells / s^2) */
     public static final float ACC = 26f;
@@ -22,6 +22,9 @@ public final class World {
     public static final class Pickup {
         public float x, y, mass, phase;
         public boolean alive = true;
+        public boolean gold;
+        /** seconds since it appeared (for the pop-in animation) */
+        public float age = 10;
         Pickup(float x, float y, float m, float ph) { this.x = x; this.y = y; mass = m; phase = ph; }
     }
 
@@ -80,6 +83,9 @@ public final class World {
     public float joltX, joltY;
     // wind
     public float windNow;
+    // bonus goal
+    public int score;
+    private float spawnT;
     private final Random rnd;
 
     public World(LevelDef def) {
@@ -99,6 +105,7 @@ public final class World {
                     case 'S': startX = cx; startY = cy; ch = '.'; break;
                     case 'o': pickups.add(new Pickup(cx, cy, 0.5f, rnd.nextFloat() * 6f)); ch = '.'; break;
                     case 'O': pickups.add(new Pickup(cx, cy, 1.2f, rnd.nextFloat() * 6f)); ch = '.'; break;
+                    case '*': { Pickup g = new Pickup(cx, cy, 0.45f, rnd.nextFloat() * 6f); g.gold = true; pickups.add(g); ch = '.'; break; }
                     case 'h': heats.add(new float[]{cx, cy, 1.7f}); ch = '.'; break;
                     case 'x': screws.add(new float[]{cx, cy}); ch = '.'; break;
                     case 'P': hasPip = true; pipX = cx; pipY = cy; ch = '.'; break;
@@ -233,6 +240,7 @@ public final class World {
         padsAndGates(dt);
         triggers();
         if (def.endless) wrap();
+        if (def.goal != LevelDef.GOAL_NONE) spawnBonus(dt);
         checkEnd();
     }
 
@@ -359,9 +367,15 @@ public final class World {
                 float dx = d.x - p.x, dy = d.y - p.y;
                 if (dx * dx + dy * dy < (r + pr) * (r + pr)) {
                     p.alive = false;
-                    if (d.mass + p.mass <= Drop.MAX_MASS) d.mass += p.mass;
                     d.wobV += 5;
-                    emit(EV_PICKUP, p.x, p.y, d.mass);
+                    if (p.gold) {
+                        score++;
+                        if (d.mass < 2.6f) d.mass = Math.min(2.6f, d.mass + 0.04f);
+                        emit(EV_GOLD, p.x, p.y, score);
+                    } else {
+                        if (d.mass + p.mass <= Drop.MAX_MASS) d.mass += p.mass;
+                        emit(EV_PICKUP, p.x, p.y, d.mass);
+                    }
                 }
             }
             float heat = 0;
@@ -520,8 +534,67 @@ public final class World {
         }
     }
 
+    /** Bonus panes: new droplets keep falling onto the glass, away from the player. */
+    private void spawnBonus(float dt) {
+        for (Pickup p : pickups) p.age += dt;
+        spawnT += dt;
+        if (spawnT < def.spawnEvery) return;
+        spawnT = 0;
+        boolean gold = def.goal == LevelDef.GOAL_COLLECT;
+        int alive = 0;
+        for (Pickup p : pickups) if (p.alive && p.gold == gold) alive++;
+        if (alive >= def.spawnMax) return;
+        pickups.removeIf(p -> !p.alive);
+        for (int tries = 0; tries < 30; tries++) {
+            int i = 1 + rnd.nextInt(W - 2), j = 1 + rnd.nextInt(H - 2);
+            if (grid[j][i] != '.' || solid(i, j)) continue;
+            float px = i + 0.5f, py = j + 0.5f;
+            boolean near = false;
+            for (Drop d : drops) if (Math.abs(d.x - px) + Math.abs(d.y - py) < 2.5f) near = true;
+            for (float[] h : heats) if (Math.abs(h[0] - px) + Math.abs(h[1] - py) < 1.6f) near = true;
+            if (near) continue;
+            Pickup p;
+            if (gold) {
+                p = new Pickup(px, py, 0.45f, rnd.nextFloat() * 6);
+                p.gold = true;
+            } else {
+                p = new Pickup(px, py, rnd.nextFloat() < 0.2f ? 1.2f : 0.5f, rnd.nextFloat() * 6);
+            }
+            p.age = 0;
+            pickups.add(p);
+            return;
+        }
+    }
+
+    /** 0..1 how far the bonus goal is */
+    public float goalProgress() {
+        if (def.goal == LevelDef.GOAL_COLLECT) return Math.min(1, score / def.goalTarget);
+        if (def.goal == LevelDef.GOAL_GROW) return Math.min(1, totalMass() / def.goalTarget);
+        return 0;
+    }
+
+    public float timeLeft() { return Math.max(0, def.timeLimit - t); }
+
     private void checkEnd() {
         if (state != PLAYING) return;
+        if (def.goal != LevelDef.GOAL_NONE && !drops.isEmpty()) {
+            if (goalProgress() >= 1) {
+                Drop d = drops.get(0);
+                state = WON;
+                endX = d.x;
+                endY = d.y;
+                emit(EV_WIN, d.x, d.y, 1);
+                return;
+            }
+            if (t >= def.timeLimit) {
+                Drop d = drops.get(0);
+                state = LOST;
+                lostReason = LOST_TIME;
+                endX = d.x;
+                endY = d.y;
+                return;
+            }
+        }
         if (drops.isEmpty()) {
             if (def.endless) {
                 drops.add(new Drop(startX, startY, 1f));

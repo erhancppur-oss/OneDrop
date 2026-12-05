@@ -115,4 +115,20 @@
     <string name="locked">Bloccato</string>
     <string name="watch_again">Rivedi il finale</string>
     <string name="bus_stop">FERMATA</string>
+    <string name="bonus_title">Festa della pioggia</string>
+    <string name="challenge">Sfida</string>
+    <string name="goal_collect">Prendi %1$d gocce d’oro in %2$d secondi!</string>
+    <string name="goal_grow">Cresci fino alla massima grandezza in %1$d secondi!</string>
+    <string name="time_up">Tempo scaduto!</string>
+    <string name="time_up_hint">Quasi! Riprova.</string>
+    <string name="bonus_complete">Bonus completato!</string>
+    <string name="narration">Voci della storia</string>
+    <string name="say_1">Devo lavorare lontano per un po’. Tornerò, Deniz. Te lo prometto.</string>
+    <string name="say_2">Aspettami, piccolo. Sto tornando a casa.</string>
+    <string name="say_3">Questo è per te, papà. Lo vedi da lontano?</string>
+    <string name="say_4">Pronto? Deniz… Sì, sono io. Sto tornando a casa.</string>
+    <string name="say_5">Guarda, Deniz. Ogni goccia di pioggia cerca la strada di casa. Proprio come tuo padre.</string>
+    <string name="say_6">Sono qui! Non arrenderti, continua a scivolare!</string>
+    <string name="say_7">Nonna, guarda! Il treno! È arrivato il treno di papà!</string>
+    <string name="say_reunion">Mi hai trovato! Sapevo che ce l’avresti fatta.</string>
 </resources>

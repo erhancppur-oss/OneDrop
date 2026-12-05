@@ -217,6 +217,7 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
         switch (e.type) {
             case World.EV_MERGE: a.play(Synth.S_MERGE, 0.8f, 1.1f - Math.min(0.4f, e.v * 0.06f)); Ui.vibrate(c, 25, 90); break;
             case World.EV_PICKUP: a.play(Synth.S_PICKUP, 0.7f, 1.25f - Math.min(0.5f, e.v * 0.08f)); Ui.vibrate(c, 12, 60); break;
+            case World.EV_GOLD: a.play(Synth.S_PICKUP, 0.85f, 1.3f + Math.min(0.7f, e.v * 0.035f)); a.play(Synth.S_TAP, 0.35f, 1.6f); Ui.vibrate(c, 15, 80); break;
             case World.EV_SPLIT: a.play(Synth.S_SPLIT, 0.9f, 1f); Ui.vibrate(c, 60, 180); break;
             case World.EV_DUST: a.play(Synth.S_DUST, 1f, 1f); Ui.vibrate(c, 80, 200); break;
             case World.EV_EVAP: a.play(Synth.S_EVAP, 0.9f, 1f); break;
@@ -231,6 +232,8 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             default: break;
         }
     }
+
+    private static final String STAR = "★", DROPLET = new String(Character.toChars(0x1F4A7));
 
     private static float clamp(float v) { return Math.max(-1, Math.min(1, v)); }
 
@@ -260,17 +263,43 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             rf.set(bx, by, bx + bw, by + bh);
             p.setColor(0x55000000);
             c.drawRoundRect(rf, bh / 2, bh / 2, p);
-            float frac = Math.min(1, m / 4f);
+            boolean grow = world.def.goal == com.maximasoft.onedrop.engine.LevelDef.GOAL_GROW;
+            float frac = Math.min(1, m / (grow ? world.def.goalTarget : 4f));
             rf.set(bx, by, bx + bw * frac, by + bh);
             boolean shrinking = false;
             for (Drop d : world.drops) shrinking |= d.heat > 0.1f;
-            p.setColor(shrinking ? 0xDDFF8A65 : 0xDD81D4FA);
+            p.setColor(shrinking ? 0xDDFF8A65 : grow ? 0xEEFFD54F : 0xDD81D4FA);
             c.drawRoundRect(rf, bh / 2, bh / 2, p);
-            // tick: big enough to break dust
-            float tick = bx + bw * (World.BREAK_MASS / 4f);
-            p.setColor(0xAAFFFFFF);
-            c.drawRect(tick - 1.5f, by - u * 0.5f, tick + 1.5f, by + bh + u * 0.5f, p);
+            if (world.def.goal == com.maximasoft.onedrop.engine.LevelDef.GOAL_NONE) {
+                // tick: big enough to break dust
+                float tick = bx + bw * (World.BREAK_MASS / 4f);
+                p.setColor(0xAAFFFFFF);
+                c.drawRect(tick - 1.5f, by - u * 0.5f, tick + 1.5f, by + bh + u * 0.5f, p);
+            }
             DropArt.draw(c, bx - u * 3.4f, top, u * (1.2f + Math.min(1.6f, m * 0.45f)), 0, 0, 0, null, 1, false, 1, DropArt.TINT_YOU, 0);
+        }
+
+        // bonus goal: score or growth, and the clock
+        if (world.def.goal != com.maximasoft.onedrop.engine.LevelDef.GOAL_NONE) {
+            float cy = top + u * 7.5f;
+            String goal = world.def.goal == com.maximasoft.onedrop.engine.LevelDef.GOAL_COLLECT
+                    ? STAR + " " + world.score + " / " + (int) world.def.goalTarget
+                    : DROPLET + " " + Math.round(world.goalProgress() * 100) + "%";
+            int secs = (int) Math.ceil(world.timeLeft());
+            String clock = (secs / 60) + ":" + (secs % 60 < 10 ? "0" : "") + (secs % 60);
+            tp.setTextSize(u * 4.6f);
+            tp.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+            float gw = tp.measureText(goal), cw = tp.measureText(clock);
+            float pad = u * 2.4f, gap = u * 3f, total = gw + cw + gap + pad * 2;
+            rf.set(w / 2f - total / 2, cy - u * 3.6f, w / 2f + total / 2, cy + u * 3.6f);
+            p.setColor(0x66000000);
+            c.drawRoundRect(rf, u * 3.6f, u * 3.6f, p);
+            tp.setTextAlign(Paint.Align.LEFT);
+            tp.setColor(world.goalProgress() >= 1 ? 0xFFFFF59D : 0xFFFFD54F);
+            c.drawText(goal, rf.left + pad, cy + u * 1.6f, tp);
+            boolean hurry = secs <= 10 && world.state == World.PLAYING;
+            tp.setColor(hurry && ((int) (world.t * 4) % 2 == 0) ? 0xFFFF7043 : 0xFFF3F7FA);
+            c.drawText(clock, rf.right - pad - cw, cy + u * 1.6f, tp);
         }
 
         // bus: curve and stop indicator

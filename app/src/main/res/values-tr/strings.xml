@@ -115,4 +115,20 @@
     <string name="locked">Kilitli</string>
     <string name="watch_again">Sonu tekrar izle</string>
     <string name="bus_stop">DURAK</string>
+    <string name="bonus_title">Yağmur Şenliği</string>
+    <string name="challenge">Zorlu</string>
+    <string name="goal_collect">%2$d saniyede %1$d altın damla yakala!</string>
+    <string name="goal_grow">%1$d saniyede tam boya ulaş!</string>
+    <string name="time_up">Süre doldu!</string>
+    <string name="time_up_hint">Çok yaklaştın! Bir daha dene.</string>
+    <string name="bonus_complete">Bonus tamamlandı!</string>
+    <string name="narration">Hikâye sesleri</string>
+    <string name="say_1">Bir süre uzakta çalışmam gerek. Döneceğim Deniz, söz veriyorum.</string>
+    <string name="say_2">Bekle beni küçüğüm. Eve geliyorum.</string>
+    <string name="say_3">Bu senin için baba. Uzaktan görebiliyor musun?</string>
+    <string name="say_4">Alo? Deniz… Evet, benim. Eve geliyorum.</string>
+    <string name="say_5">Bak Deniz. Her yağmur damlası evinin yolunu arar. Tıpkı baban gibi.</string>
+    <string name="say_6">Buradayım! Pes etme, kaymaya devam et!</string>
+    <string name="say_7">Büyükanne bak! Tren! Babamın treni geldi!</string>
+    <string name="say_reunion">Beni buldun! Bulacağını biliyordum.</string>
 </resources>

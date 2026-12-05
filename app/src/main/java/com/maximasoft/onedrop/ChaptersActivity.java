@@ -61,7 +61,7 @@ public class ChaptersActivity extends AppCompatActivity {
 
     private View card(int chapter, int progress) {
         boolean finale = chapter == 8;
-        boolean open = finale ? progress >= 21 : progress >= Story.index(chapter, 1);
+        boolean open = finale ? progress >= Story.FINALE : progress >= Story.index(chapter, 1);
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setPadding(Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 10));
@@ -88,17 +88,21 @@ public class ChaptersActivity extends AppCompatActivity {
         } else {
             LinearLayout panes = new LinearLayout(this);
             panes.setOrientation(LinearLayout.HORIZONTAL);
-            for (int p = 1; p <= 3; p++) {
+            for (int p = 1; p <= Story.PANES; p++) {
                 final int pane = p;
                 boolean po = progress >= Story.index(chapter, p);
-                TextView pb = Ui.button(this, String.valueOf(p), po && progress == Story.index(chapter, p), v -> {
+                TextView pb = Ui.button(this, com.maximasoft.onedrop.engine.Levels.label(p), po && progress == Story.index(chapter, p), v -> {
                     if (pane == 1) Story.cutscene(this, chapter); else Story.pane(this, chapter, pane);
                 });
                 pb.setEnabled(po);
                 pb.setAlpha(po ? 1 : 0.35f);
                 pb.setPadding(0, Ui.dp(this, 9), 0, Ui.dp(this, 9));
+                boolean current = po && progress == Story.index(chapter, p);
+                if (current) { /* keep the primary colours */ }
+                else if (com.maximasoft.onedrop.engine.Levels.isBonus(p)) pb.setTextColor(0xFFFFD54F);
+                else if (com.maximasoft.onedrop.engine.Levels.isChallenge(chapter, p)) pb.setTextColor(0xFFFF8A65);
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-                if (p > 1) lp.leftMargin = Ui.dp(this, 8);
+                if (p > 1) lp.leftMargin = Ui.dp(this, 5);
                 panes.addView(pb, lp);
             }
             info.addView(panes, Ui.wide(this, 14));

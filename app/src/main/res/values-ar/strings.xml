@@ -115,4 +115,20 @@
     <string name="locked">مقفل</string>
     <string name="watch_again">شاهد النهاية مجددًا</string>
     <string name="bus_stop">توقف</string>
+    <string name="bonus_title">حفلة المطر</string>
+    <string name="challenge">تحدٍّ</string>
+    <string name="goal_collect">التقط %1$d قطرة ذهبية في %2$d ثانية!</string>
+    <string name="goal_grow">اكبر حتى الحجم الكامل في %1$d ثانية!</string>
+    <string name="time_up">انتهى الوقت!</string>
+    <string name="time_up_hint">اقتربت كثيرًا! حاول مرة أخرى.</string>
+    <string name="bonus_complete">اكتملت المكافأة!</string>
+    <string name="narration">أصوات القصة</string>
+    <string name="say_1">عليّ أن أعمل بعيدًا لبعض الوقت. سأعود يا دنيز. أعدك.</string>
+    <string name="say_2">انتظرني يا صغيري. أنا عائد إلى البيت.</string>
+    <string name="say_3">هذه لك يا أبي. هل تراها من بعيد؟</string>
+    <string name="say_4">ألو؟ دنيز… نعم، أنا. أنا في طريقي إلى البيت.</string>
+    <string name="say_5">انظر يا دنيز. كل قطرة مطر تبحث عن طريقها إلى البيت. تمامًا مثل أبيك.</string>
+    <string name="say_6">أنا هنا! لا تستسلم، واصل الانزلاق!</string>
+    <string name="say_7">جدتي، انظري! القطار! وصل قطار أبي!</string>
+    <string name="say_reunion">وجدتني! كنت أعرف أنك ستفعل.</string>
 </resources>

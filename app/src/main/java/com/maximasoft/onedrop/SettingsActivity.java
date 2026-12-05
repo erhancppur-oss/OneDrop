@@ -92,6 +92,7 @@ public class SettingsActivity extends AppCompatActivity {
             col.addView(Ui.button(this, getString(R.string.calibrate), false, v -> calibrate()), Ui.wide(this, 10));
         }
         toggle(R.string.faces, Prefs.faces(), Prefs::setFaces);
+        toggle(R.string.narration, Prefs.narration(), v -> { Prefs.setNarration(v); if (!v) com.maximasoft.onedrop.audio.Narrator.stop(); });
 
         if (AdManager.privacyOptionsRequired())
             col.addView(Ui.button(this, getString(R.string.privacy), false, v -> AdManager.showPrivacyOptions(this)), Ui.wide(this, 22));

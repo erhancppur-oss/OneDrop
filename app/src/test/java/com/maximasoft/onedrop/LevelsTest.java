@@ -27,6 +27,59 @@ public class LevelsTest {
         }
     }
 
+    /** Each window: two story panes, a bonus, the third story pane and a challenge; Pip is always the very last pane. */
+    @Test
+    public void slotsAreInTheRightOrder() {
+        for (int c = 1; c <= Levels.PLAYABLE_CHAPTERS; c++) {
+            assertTrue(Levels.get(c, Levels.BONUS_SLOT).goal != LevelDef.GOAL_NONE);
+            int challenges = 0;
+            for (int p = 1; p <= Levels.PANES; p++) {
+                LevelDef d = Levels.get(c, p);
+                if (d.challenge) { challenges++; assertTrue(Levels.isChallenge(c, p)); }
+                if (p != Levels.BONUS_SLOT) assertEquals(LevelDef.GOAL_NONE, d.goal);
+            }
+            assertEquals(1, challenges);
+        }
+        boolean pipLast = false;
+        for (String row : Levels.get(7, Levels.PANES).map) pipLast |= row.indexOf('P') >= 0;
+        assertTrue(pipLast);
+        assertEquals(35, Story.FINALE);
+        assertEquals("★", Levels.label(3));
+        assertEquals("4", Levels.label(5));
+    }
+
+    /** Golden drops count, new ones keep appearing, and the clock ends the party. */
+    @Test
+    public void bonusScoresSpawnsAndTimesOut() {
+        World w = new World(Levels.get(1, Levels.BONUS_SLOT));
+        int golden = 0;
+        for (World.Pickup p : w.pickups) if (p.gold) golden++;
+        assertTrue(golden > 0);
+        // put the drop on a golden drop: it scores
+        World.Pickup g = null;
+        for (World.Pickup p : w.pickups) if (p.gold) { g = p; break; }
+        w.drops.get(0).x = g.x;
+        w.drops.get(0).y = g.y;
+        w.step(1 / 60f, 0, 0);
+        assertEquals(1, w.score);
+        // sit still until the end: more drops fall, then time is up
+        for (int i = 0; i < 70 * 60 && w.state == World.PLAYING; i++) w.step(1 / 60f, 0, 0);
+        assertEquals(World.LOST, w.state);
+        assertEquals(World.LOST_TIME, w.lostReason);
+        int alive = 0;
+        for (World.Pickup p : w.pickups) if (p.alive && p.gold) alive++;
+        assertTrue(alive >= 3);
+    }
+
+    /** Growing to the target wins a grow party. */
+    @Test
+    public void growPartyIsWonBySize() {
+        World w = new World(Levels.get(2, Levels.BONUS_SLOT));
+        w.drops.get(0).mass = 3.6f;
+        w.step(1 / 60f, 0, 0);
+        assertEquals(World.WON, w.state);
+    }
+
     @Test
     public void dailyMazesAreSolvable() {
         for (long s = 1; s < 400; s++) check(Levels.daily(s * 7919L, 0.6f), "daily " + s);
@@ -55,10 +108,17 @@ public class LevelsTest {
                 if ((y == 0 || y == h - 1)) assertEquals(name + " frame", '#', ch);
                 if (ch == 'S') { sx = x; sy = y; }
                 if (ch == 'E' || ch == 'P') exit = true;
-                assertTrue(name + " bad char " + ch, "#.SEoOdhxtfpgkP ".indexOf(ch) >= 0);
+                assertTrue(name + " bad char " + ch, "#.SEoOdhxtfpgkP* ".indexOf(ch) >= 0);
             }
         }
         assertTrue(name + " start", sx >= 0);
+        if (d.goal != LevelDef.GOAL_NONE) {
+            // bonus panes: no exit, a reachable goal and a clock
+            assertTrue(name + " no exit in a bonus", !exit);
+            assertTrue(name + " timer", d.timeLimit >= 30);
+            assertTrue(name + " target", d.goalTarget > 1 && (d.goal != LevelDef.GOAL_GROW || d.goalTarget < Drop.MAX_MASS));
+            return;
+        }
         assertTrue(name + " exit", exit);
         // flood fill: fog, gates and dust count as eventually open
         boolean[][] seen = new boolean[h][w];

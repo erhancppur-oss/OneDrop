@@ -21,6 +21,7 @@ import com.maximasoft.onedrop.Prefs;
 import com.maximasoft.onedrop.R;
 import com.maximasoft.onedrop.Story;
 import com.maximasoft.onedrop.audio.Audio;
+import com.maximasoft.onedrop.audio.Narrator;
 import com.maximasoft.onedrop.audio.Synth;
 import com.maximasoft.onedrop.render.DropArt;
 import com.maximasoft.onedrop.render.Scenes;
@@ -37,12 +38,16 @@ public final class CutsceneView extends View {
     private float t;
     private long last;
     private boolean done;
-    private final float duration;
+    private float duration;
     private final boolean holdAtEnd;
 
     private static final class Caption {
-        final float a, b; final String text; StaticLayout layout;
+        float a, b; final String text; StaticLayout layout;
+        int speaker = Narrator.NARRATOR;
+        boolean said;
+        String utterance;
         Caption(float a, float b, String text) { this.a = a; this.b = b; this.text = text; }
+        Caption by(int who) { speaker = who; return this; }
     }
     private final ArrayList<Caption> captions = new ArrayList<>();
     private final ArrayList<float[]> soundCues = new ArrayList<>(); // time, sound, fired
@@ -95,10 +100,11 @@ public final class CutsceneView extends View {
                 a.prepare(Synth.M_BUS);
                 break;
             case Story.CUT_REUNION:
-                duration = 15;
+                duration = 20;
                 holdAtEnd = false;
                 cap(1, 6.5f, R.string.cap_7_end);
-                captions.add(new Caption(7.2f, 14, c.getString(R.string.cap_7_end2, pip)));
+                captions.add(new Caption(7.2f, 12.6f, c.getString(R.string.cap_7_end2, pip)));
+                captions.add(new Caption(13.2f, 19f, c.getString(R.string.say_reunion)).by(Narrator.PIP));
                 music(0, Synth.M_TRAIN);
                 sound(7.0f, Synth.S_REUNION);
                 a.setRain(0.3f);
@@ -120,11 +126,15 @@ public final class CutsceneView extends View {
                 a.setInterior(Synth.I_SEA, 0.0f);
                 break;
             default: { // window intros 1..7
-                duration = 8.5f;
+                duration = 16f;
                 holdAtEnd = false;
+                int ch = Math.max(1, Math.min(7, id));
                 int[] caps = {0, R.string.cap_1, R.string.cap_2, R.string.cap_3, R.string.cap_4, R.string.cap_5, R.string.cap_6, R.string.cap_7};
-                String s = id == 6 ? c.getString(R.string.cap_6, pip) : c.getString(caps[Math.max(1, Math.min(7, id))]);
-                captions.add(new Caption(1.2f, 8, s));
+                int[] says = {0, R.string.say_1, R.string.say_2, R.string.say_3, R.string.say_4, R.string.say_5, R.string.say_6, R.string.say_7};
+                int[] who = {0, Narrator.FATHER, Narrator.FATHER, Narrator.DENIZ, Narrator.FATHER, Narrator.GRANDMA, Narrator.PIP, Narrator.DENIZ};
+                String s = id == 6 ? c.getString(R.string.cap_6, pip) : c.getString(caps[ch]);
+                captions.add(new Caption(1.2f, 7.6f, s));
+                captions.add(new Caption(8.2f, 15f, c.getString(says[ch])).by(who[ch]));
                 music(0, Story.mood(id));
                 a.setRain(0.6f);
                 a.setInterior(Story.interior(id), 0.6f);
@@ -155,6 +165,7 @@ public final class CutsceneView extends View {
         long now = System.nanoTime();
         float dt = last == 0 ? 0 : Math.min(0.05f, (now - last) / 1e9f);
         last = now;
+        voices(dt);
         t += dt;
         for (float[] cue : soundCues) if (cue[2] == 0 && t >= cue[0]) { cue[2] = 1; Audio.get().play((int) cue[1], cue[1] == Synth.S_THUNDER ? 0.8f : 0.7f, 1f); }
         for (float[] cue : musicCues) if (cue[2] == 0 && t >= cue[0]) { cue[2] = 1; Audio.get().playMusic((int) cue[1]); }
@@ -189,9 +200,40 @@ public final class CutsceneView extends View {
         else postInvalidateOnAnimation();
     }
 
+    /** Reads captions aloud; when a line is still being spoken as its caption would fade, everything after it waits. */
+    private void voices(float dt) {
+        for (Caption cp : captions) {
+            if (!cp.said && t >= cp.a) {
+                cp.said = true;
+                cp.utterance = Narrator.speak(getContext(), cp.text, cp.speaker);
+            }
+            if (cp.said && t < cp.b && t + dt > cp.b - 0.9f && Narrator.isSpeaking(cp.utterance) && waited < 8f) {
+                waited += dt;
+                delay(cp, dt);
+            }
+        }
+    }
+
+    private float waited;
+
+    private void delay(Caption current, float dt) {
+        current.b += dt;
+        for (Caption cp : captions) if (cp != current && cp.a > t) { cp.a += dt; cp.b += dt; }
+        for (float[] cue : soundCues) if (cue[2] == 0) cue[0] += dt;
+        for (float[] cue : musicCues) if (cue[2] == 0) cue[0] += dt;
+        duration += dt;
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Narrator.stop();
+    }
+
     private void finish() {
         if (done) return;
         done = true;
+        Narrator.stop();
         if (listener != null) listener.onCutsceneDone();
     }
 
@@ -212,7 +254,7 @@ public final class CutsceneView extends View {
                 TextPaint q = new TextPaint(Paint.ANTI_ALIAS_FLAG);
                 q.setTypeface(Typeface.create("serif", Typeface.ITALIC));
                 q.setTextSize(Math.min(w, h) * 0.058f);
-                q.setColor(0xFFFFFFFF);
+                q.setColor(cp.speaker == Narrator.NARRATOR ? 0xFFFFFFFF : 0xFFFFE0B2);
                 q.setShadowLayer(w * 0.012f, 0, w * 0.003f, 0xDD000000);
                 cp.layout = StaticLayout.Builder.obtain(cp.text, 0, cp.text.length(), q, (int) (w * 0.84f))
                         .setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0, 1.15f).build();

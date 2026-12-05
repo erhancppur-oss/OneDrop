@@ -115,4 +115,20 @@
     <string name="locked">लॉक</string>
     <string name="watch_again">अंत फिर से देखें</string>
     <string name="bus_stop">स्टॉप</string>
+    <string name="bonus_title">बारिश की पार्टी</string>
+    <string name="challenge">चुनौती</string>
+    <string name="goal_collect">%2$d सेकंड में %1$d सुनहरी बूँदें पकड़ो!</string>
+    <string name="goal_grow">%1$d सेकंड में पूरे आकार तक बढ़ो!</string>
+    <string name="time_up">समय खत्म!</string>
+    <string name="time_up_hint">बस थोड़ा सा! फिर से कोशिश करो।</string>
+    <string name="bonus_complete">बोनस पूरा!</string>
+    <string name="narration">कहानी की आवाज़ें</string>
+    <string name="say_1">मुझे कुछ समय के लिए दूर काम करना है। मैं लौटूँगा, देनिज़। वादा है।</string>
+    <string name="say_2">मेरा इंतज़ार करना, मेरे छोटे। मैं घर आ रहा हूँ।</string>
+    <string name="say_3">यह आपके लिए है, पापा। क्या आप इसे दूर से देख सकते हैं?</string>
+    <string name="say_4">हैलो? देनिज़… हाँ, मैं ही हूँ। मैं घर आ रहा हूँ।</string>
+    <string name="say_5">देखो देनिज़। हर बारिश की बूँद अपने घर का रास्ता ढूँढती है। बिल्कुल तुम्हारे पापा की तरह।</string>
+    <string name="say_6">मैं यहाँ हूँ! हार मत मानो, फिसलते रहो!</string>
+    <string name="say_7">दादी, देखो! ट्रेन! पापा की ट्रेन आ गई!</string>
+    <string name="say_reunion">तुमने मुझे ढूँढ लिया! मुझे पता था तुम ढूँढ लोगे।</string>
 </resources>

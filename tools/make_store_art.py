@@ -6,12 +6,16 @@ store = sys.argv[1]
 raw = store + '/raw/'
 os.makedirs(store + '/screenshots', exist_ok=True)
 
-# --- phone screenshots: 1080x2220 -> centre crop 1080x2160 (Play max 2:1) ---
+# --- phone screenshots: 9:16 1080x1920 ---
 for i, f in enumerate(['pro2', 'mn', 's1', 's3', 's4', 's5', 's7', 'r1'], 1):
+    # Play wants 9:16: fit the full 1080x2220 capture into 1080x1920 over a blurred copy of itself
     im = Image.open(raw + f + '.png').convert('RGB')
-    w, h = im.size
-    nh = min(h, 2 * w)
-    im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh)).save(f'{store}/screenshots/{i:02d}-{f}.png')
+    W, H = 1080, 1920
+    bg = im.resize((W, int(im.size[1] * W / im.size[0]))).crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.eval(bg, lambda v: int(v * 0.55))
+    fit = im.resize((int(im.size[0] * H / im.size[1]), H), Image.LANCZOS)
+    bg.paste(fit, ((W - fit.size[0]) // 2, 0))
+    bg.save(f'{store}/screenshots/{i:02d}-{f}.png')
 
 
 def lerp(a, b, t):

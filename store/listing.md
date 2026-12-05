@@ -29,6 +29,12 @@ Gentle piano, warm pads and the sound of rain, all created live on your phone, p
 🌊 A HAPPY ENDING
 Find Pip, flow to the sea together, and wake up side by side in a new cloud.
 
+🎉 RAIN PARTIES AND CHALLENGES
+Every window has a bonus rain party: race the clock to catch golden drops or grow as big as you can. And every window ends with a harder challenge pane.
+
+🗣️ A STORY YOU CAN HEAR
+The narrator, Deniz, his father, Grandma and Pip speak their lines aloud, each with their own voice.
+
 ✨ EXTRAS
 • Relax mode: endless rain, no danger, just sliding
 • Today's rain: a new daily window built from the real weather where you are
@@ -62,6 +68,12 @@ Yumuşak piyano, sıcak tınılar ve yağmur sesi; hepsi telefonunuzda canlı ol
 🌊 MUTLU SON
 Pip'i bulun, birlikte denize akın ve yeni bir bulutta yan yana uyanın.
 
+🎉 YAĞMUR ŞENLİKLERİ VE ZORLU CAMLAR
+Her pencerede bir bonus yağmur şenliği var: süreyle yarışıp altın damlaları topla ya da olabildiğince büyü. Her pencere de daha zorlu bir camla biter.
+
+🗣️ DİNLEYEBİLECEĞİN BİR HİKÂYE
+Anlatıcı, Deniz, babası, büyükanne ve Şıpır sözlerini kendi sesleriyle seslendirir.
+
 ✨ EKSTRALAR
 • Rahatla modu: tehlikesiz, sonsuz yağmur
 • Bugünün yağmuru: bulunduğunuz yerin gerçek havasından her gün yeni bir pencere
@@ -70,3 +82,12 @@ Pip'i bulun, birlikte denize akın ve yeni bir bulutta yan yana uyanın.
 • 14 dil
 
 One Drop ücretsizdir ve reklam içerir. Reklamlar asla bir camın ortasında çıkmaz.
+
+## Release notes 1.1.0
+
+<en-US>
+New: a "rain party" bonus in every window (catch golden drops or grow big before the clock runs out), 7 new challenge panes, and a story you can hear: the narrator and the characters speak with their own voices.
+</en-US>
+<tr-TR>
+Yeni: her pencerede bir "yağmur şenliği" bonusu (süre bitmeden altın damlaları topla ya da büyü), 7 yeni zorlu cam ve dinleyebileceğin bir hikâye: anlatıcı ve karakterler kendi sesleriyle konuşuyor.
+</tr-TR>
