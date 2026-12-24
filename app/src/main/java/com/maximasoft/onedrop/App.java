@@ -16,7 +16,11 @@ public class App extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        Pix.init(this);
+        RemoveAds.init(this);
+        RemoveAds.addListener(AdManager::onAdsRemoved);
         Prefs.init(this);
+        Audio.get().init(this);
         com.maximasoft.onedrop.audio.Narrator.init(this);
         // audio keeps playing across screens and stops when the app goes to the background
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {

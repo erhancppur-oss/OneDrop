@@ -4,6 +4,7 @@ import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
 
+import com.maximasoft.onedrop.Pcm;
 import com.maximasoft.onedrop.Prefs;
 
 import java.util.concurrent.ExecutorService;
@@ -20,7 +21,13 @@ public final class Audio {
 
     private final short[][] music = new short[Synth.MOODS][];
     private final short[][] interiors = new short[Synth.INTERIORS][];
-    private final short[][] sounds = new short[Synth.SOUNDS][];
+    /** the mixer runs at the rate of the rendered sounds */
+    static final int SR = 28000;
+    private static final String[] FILES = {"merge", "pickup", "split", "dust", "evap", "wiped", "win", "pad", "gate", "fog", "bump", "jolt", "thunder", "reunion", "tap", "wiper", "shutter"};
+    private static final int[] TAKES = {4, 4, 2, 2, 2, 2, 1, 1, 1, 3, 4, 2, 2, 1, 2, 2, 1};
+    private final short[][][] sounds = new short[Synth.SOUNDS][][];
+    private final java.util.Random rnd = new java.util.Random();
+    private android.content.Context app;
     private volatile short[] rain;
     private final ExecutorService gen = Executors.newSingleThreadExecutor();
     private final boolean[] requestedMusic = new boolean[Synth.MOODS];
@@ -53,11 +60,33 @@ public final class Audio {
 
     private Audio() {
         for (int i = 0; i < voices.length; i++) voices[i] = new Voice();
-        // effects are tiny: make them right away
+    }
+
+    /** Loads the rendered sounds; called once from the application. */
+    public void init(android.content.Context c) {
+        app = c.getApplicationContext();
         gen.execute(() -> {
-            for (int i = 0; i < Synth.SOUNDS; i++) sounds[i] = Synth.sound(i);
-            rain = Synth.rain();
+            for (int i = 0; i < FILES.length; i++) {
+                short[][] t = new short[TAKES[i]][];
+                for (int k = 0; k < t.length; k++) {
+                    t[k] = Pcm.load(app, FILES[i] + (t.length > 1 ? "_" + k : ""), SR);
+                    if (t[k] == null) t[k] = new short[2];
+                }
+                sounds[i] = t;
+            }
+            rain = Pcm.load(app, "rain", SR);
         });
+    }
+
+    private static short[] resample(short[] x) {
+        short[] r = new short[(int) ((long) x.length * SR / Synth.SR)];
+        for (int i = 0; i < r.length; i++) {
+            double p = (double) i * Synth.SR / SR;
+            int k = (int) p;
+            float f = (float) (p - k);
+            r[i] = (short) (x[k] * (1 - f) + x[(k + 1) % x.length] * f);
+        }
+        return r;
     }
 
     // ------------------------------------------------------------------ public api
@@ -79,7 +108,7 @@ public final class Audio {
             if (requestedMusic[mood]) return;
             requestedMusic[mood] = true;
         }
-        gen.execute(() -> music[mood] = Synth.music(mood));
+        gen.execute(() -> { short[] m = Pcm.load(app, "m" + mood, SR); music[mood] = m == null ? new short[SR] : m; });
     }
 
     public void setRain(float level) { rainTarget = level; }
@@ -92,7 +121,7 @@ public final class Audio {
                 if (requestedInterior[id]) return;
                 requestedInterior[id] = true;
             }
-            gen.execute(() -> interiors[id] = Synth.interior(id));
+            gen.execute(() -> interiors[id] = resample(Synth.interior(id)));
         }
     }
 
@@ -102,8 +131,10 @@ public final class Audio {
     public void play(int sound) { play(sound, 1f, 1f); }
 
     public void play(int sound, float vol, float rate) {
-        short[] d = sounds[sound];
-        if (d == null || !Prefs.sounds()) return;
+        short[][] all = sounds[sound];
+        if (all == null || !Prefs.sounds()) return;
+        short[] d = all[rnd.nextInt(all.length)];
+        rate *= 0.98f + 0.04f * rnd.nextFloat();
         synchronized (voices) {
             Voice best = voices[0];
             for (Voice v : voices) {
@@ -139,12 +170,12 @@ public final class Audio {
     // ------------------------------------------------------------------ mixer thread
 
     private void loop() {
-        int min = AudioTrack.getMinBufferSize(Synth.SR, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+        int min = AudioTrack.getMinBufferSize(SR, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
         try {
             track = new AudioTrack.Builder()
                     .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)
                             .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-                    .setAudioFormat(new AudioFormat.Builder().setSampleRate(Synth.SR)
+                    .setAudioFormat(new AudioFormat.Builder().setSampleRate(SR)
                             .setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
                     .setBufferSizeInBytes(Math.max(min * 2, 4096))
                     .setTransferMode(AudioTrack.MODE_STREAM)
@@ -186,7 +217,7 @@ public final class Audio {
             curMood = want;
         }
         float vol = Prefs.music() * 0.55f * musicDuck;
-        float step = n / (Synth.SR * 2.5f);
+        float step = n / (SR * 2.5f);
         for (int i = 0; i < n; i++) {
             float a = 0, b = 0;
             if (curMusic != null) { a = curMusic[curPos] / 32768f; curPos = (curPos + 1) % curMusic.length; }

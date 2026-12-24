@@ -160,7 +160,7 @@ public class GameActivity extends AppCompatActivity implements SensorEventListen
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        view.release();
+        if (view != null) view.release();
     }
 
     @Override

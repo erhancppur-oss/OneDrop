@@ -1,5 +1,6 @@
 package com.maximasoft.onedrop.render;
 
+import com.maximasoft.onedrop.Pix;
 import android.graphics.Bitmap;
 import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
@@ -174,7 +175,7 @@ public final class GameRenderer {
                 frames.op(run, Path.Op.UNION);
             }
         }
-        drawSolid(c, frames, th.base, th.light, th.dark, th.grain, r);
+        drawSolid(c, frames, th.base, th.light, th.dark, th.grain, r, "fr" + (chapter < 0 || chapter > 7 ? 0 : chapter));
 
         // stickers: split every group of 'k' cells into rectangles (greedy), one sticker each
         boolean[][] seen = new boolean[H][W];
@@ -198,44 +199,25 @@ public final class GameRenderer {
 
         // screws, pads, the gutter
         for (float[] s : world.screws) {
-            q.setAlpha(255);
-            q.setShader(new RadialGradient(s[0] - 0.06f, s[1] - 0.06f, 0.22f, 0xFFF5F5F5, 0xFF6D7377, Shader.TileMode.CLAMP));
-            c.drawCircle(s[0], s[1], 0.2f, q);
-            q.setShader(null);
-            q.setColor(0xFF3B4044);
-            q.setStrokeWidth(0.05f);
-            c.drawLine(s[0] - 0.12f, s[1], s[0] + 0.12f, s[1], q);
-            c.drawLine(s[0], s[1] - 0.12f, s[0], s[1] + 0.12f, q);
-            // a sharp glint
-            q.setColor(0xCCFFFFFF);
-            c.drawCircle(s[0] - 0.08f, s[1] - 0.09f, 0.035f, q);
+            q.setColor(0x66000000);
+            c.drawCircle(s[0] + 0.04f, s[1] + 0.07f, 0.23f, q);
+            Pix.live(c, "screw", s[0], s[1], 0.50f, 0.50f, 1, 0);
         }
         for (int j = 0; j < H; j++)
             for (int i = 0; i < W; i++) {
                 char ch = world.grid[j][i];
                 if (ch == 'E') {
-                    q.setAlpha(255);
-                    q.setShader(new LinearGradient(0, j, 0, j + 1, 0x00102030, 0xDD05090D, Shader.TileMode.CLAMP));
-                    c.drawRect(i, j, i + 1, j + 1, q);
-                    q.setShader(null);
-                    q.setColor(0x66B0BEC5);
-                    for (int k = 0; k < 3; k++) c.drawRect(i + 0.2f + k * 0.27f, j + 0.55f, i + 0.3f + k * 0.27f, j + 0.98f, q);
+                    Pix.live(c, "grate", i + 0.5f, j + 0.5f, 1.02f, 1.02f, 1, 0);
                 } else if (ch == 'p') {
-                    q.setAlpha(255);
-                    q.setShader(new RadialGradient(i + 0.42f, j + 0.42f, 0.4f, 0xFFFFE082, 0xFF8D6E1F, Shader.TileMode.CLAMP));
-                    c.drawCircle(i + 0.5f, j + 0.55f, 0.36f, q);
-                    q.setShader(null);
-                    q.setStyle(Paint.Style.STROKE);
-                    q.setStrokeWidth(0.05f);
-                    q.setColor(0xFF5D4510);
-                    c.drawCircle(i + 0.5f, j + 0.55f, 0.36f, q);
-                    q.setStyle(Paint.Style.FILL);
+                    Pix.live(c, "pad", i + 0.5f, j + 0.55f, 0.92f, 0.92f, 1, 0);
                 }
             }
     }
 
     /** frame material with soft shadow, bevel, grain and rubber seal */
-    static void drawSolid(Canvas c, Path shape, int base, int light, int dark, int grain, Random r) {
+    static void drawSolid(Canvas c, Path shape, int base, int light, int dark, int grain, Random r) { drawSolid(c, shape, base, light, dark, grain, r, null); }
+
+    static void drawSolid(Canvas c, Path shape, int base, int light, int dark, int grain, Random r, String texture) {
         Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
         shape.setFillType(Path.FillType.EVEN_ODD);
         // shadow on the glass
@@ -248,6 +230,16 @@ public final class GameRenderer {
         c.restore();
         q.setColor(base);
         c.drawPath(shape, q);
+        Bitmap tex = texture == null ? null : com.maximasoft.onedrop.Pix.get(texture);
+        if (tex != null) {
+            android.graphics.BitmapShader bs = new android.graphics.BitmapShader(tex, Shader.TileMode.MIRROR, Shader.TileMode.MIRROR);
+            android.graphics.Matrix tm = new android.graphics.Matrix();
+            tm.setScale(3f / tex.getWidth(), 3f / tex.getHeight());
+            bs.setLocalMatrix(tm);
+            Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            tp.setShader(bs);
+            c.drawPath(shape, tp);
+        }
         c.save();
         c.clipPath(shape);
         // grain
@@ -255,7 +247,9 @@ public final class GameRenderer {
         gp.setStyle(Paint.Style.STROKE);
         android.graphics.RectF b = new android.graphics.RectF();
         shape.computeBounds(b, true);
-        if (grain == Theme.GRAIN_WOOD || grain == Theme.GRAIN_PAINT) {
+        if (tex != null) {
+            // the grain is in the picture
+        } else if (grain == Theme.GRAIN_WOOD || grain == Theme.GRAIN_PAINT) {
             for (float y = b.top; y < b.bottom; y += 0.07f) {
                 gp.setStrokeWidth(0.015f + r.nextFloat() * 0.03f);
                 gp.setColor(grain == Theme.GRAIN_WOOD ? (0x18000000 + (r.nextInt(30) << 24)) : 0x0C000000);
@@ -281,17 +275,21 @@ public final class GameRenderer {
         }
         // bevel: light on the upper-left inner edges, dark on the lower-right
         q.setStyle(Paint.Style.STROKE);
-        q.setStrokeWidth(0.14f);
-        q.setColor((light & 0x00FFFFFF) | 0xAA000000);
-        c.save();
-        c.translate(0.07f, 0.07f);
-        c.drawPath(shape, q);
-        c.restore();
-        q.setColor((dark & 0x00FFFFFF) | 0xCC000000);
-        c.save();
-        c.translate(-0.07f, -0.07f);
-        c.drawPath(shape, q);
-        c.restore();
+        for (int k = 0; k < 2; k++) {
+            q.setStrokeWidth(k == 0 ? 0.34f : 0.10f);
+            q.setMaskFilter(new BlurMaskFilter(k == 0 ? 0.13f : 0.03f, BlurMaskFilter.Blur.NORMAL));
+            q.setColor((light & 0x00FFFFFF) | (k == 0 ? 0x78000000 : 0xC8000000));
+            c.save();
+            c.translate(0.07f, 0.07f);
+            c.drawPath(shape, q);
+            c.restore();
+            q.setColor((dark & 0x00FFFFFF) | (k == 0 ? 0xC0000000 : 0xD8000000));
+            c.save();
+            c.translate(-0.07f, -0.07f);
+            c.drawPath(shape, q);
+            c.restore();
+        }
+        q.setMaskFilter(null);
         c.restore();
         // rubber seal where glass meets frame
         q.setStrokeWidth(0.05f);
@@ -713,32 +711,23 @@ public final class GameRenderer {
         Scenes.glow(c, x, y, w * (0.05f + pulse * 0.08f), ((int) (120 * (1 - pulse)) << 24) | 0xFF80AB);
     }
 
+    private static final String[] DUST = {"dust0", "dust1", "dust2"};
+
     private void drawCells(Canvas c) {
         for (int j = Math.max(0, (int) camY - 1); j < Math.min(world.H, (int) (camY + viewRows) + 2); j++) {
             for (int i = 0; i < world.W; i++) {
                 char ch = world.grid[j][i];
                 if (ch == 'd') {
-                    long seed = i * 73856093L ^ j * 19349663L;
-                    Random r = new Random(seed);
-                    p.setColor(0xCC5D4037);
-                    rf.set(i + 0.04f, j + 0.08f, i + 0.96f, j + 0.95f);
-                    c.drawRoundRect(rf, 0.25f, 0.25f, p);
-                    for (int k = 0; k < 14; k++) {
-                        p.setColor(r.nextBoolean() ? 0xFF8D6E63 : 0xFF3E2723);
-                        c.drawCircle(i + 0.1f + r.nextFloat() * 0.8f, j + 0.15f + r.nextFloat() * 0.75f, 0.03f + r.nextFloat() * 0.07f, p);
-                    }
-                    p.setColor(0x33FFFFFF);
-                    c.drawRect(i + 0.15f, j + 0.12f, i + 0.85f, j + 0.2f, p);
+                    Pix.live(c, DUST[((i * 7 + j * 13) % 3 + 3) % 3], i + 0.5f, j + 0.52f, 1.24f, 1.24f, 1, 0);
                 } else if (ch == 'g') {
                     float open = world.gateOpen;
                     float len = 1 - open * 0.92f;
-                    p.setAlpha(255);
-                    p.setShader(new LinearGradient(0, j + 0.3f, 0, j + 0.7f, 0xFFCFD8DC, 0xFF546E7A, Shader.TileMode.CLAMP));
-                    rf.set(i + 1 - len, j + 0.3f, i + 1, j + 0.7f);
-                    c.drawRoundRect(rf, 0.08f, 0.08f, p);
-                    p.setShader(null);
-                    p.setColor(0x66000000);
-                    c.drawRect(i + 1 - len, j + 0.68f, i + 1, j + 0.74f, p);
+                    p.setColor(0x55000000);
+                    c.drawRect(i + 1 - len, j + 0.62f, i + 1, j + 0.80f, p);
+                    c.save();
+                    c.clipRect(i, j, i + 1, j + 1);
+                    Pix.live(c, "gate", i + 1.5f - len, j + 0.5f, 1.02f, 0.52f, 1, 0);
+                    c.restore();
                 } else if (ch == 'f') {
                     float clr = world.fogClear[j][i];
                     float a = world.t < clr ? 1 : Math.max(0, 1 - (world.t - clr) / 0.35f);
@@ -764,8 +753,8 @@ public final class GameRenderer {
                     c.drawLine(i + 0.68f, yy, i + 0.5f, yy + 0.16f, p);
                     p.setStyle(Paint.Style.FILL);
                 } else if (ch == 'p' && world.padPressed) {
-                    p.setColor(0x6676FF03);
-                    c.drawCircle(i + 0.5f, j + 0.55f, 0.48f, p);
+                    Pix.live(c, "padon", i + 0.5f, j + 0.55f, 0.92f, 0.92f, 1, 0);
+                    Scenes.glow(c, i + 0.5f, j + 0.55f, 0.9f, 0x6676FF03);
                 }
             }
         }
@@ -823,12 +812,8 @@ public final class GameRenderer {
                 float tw = 0.5f + 0.5f * (float) Math.sin(time * 5 + q.phase * 3);
                 p.setShader(new RadialGradient(q.x, q.y + bob, r * 2.6f, 0x66FFD54F, 0x00FFD54F, Shader.TileMode.CLAMP));
                 c.drawCircle(q.x, q.y + bob, r * 2.6f, p);
-                p.setShader(new RadialGradient(q.x - r * 0.2f, q.y + r * 0.2f + bob, r * 1.2f,
-                        new int[]{0xFFFFF8E1, 0xEEFFC107, 0xFFB26A00}, new float[]{0, 0.55f, 1}, Shader.TileMode.CLAMP));
-                c.drawCircle(q.x, q.y + bob, r, p);
                 p.setShader(null);
-                p.setColor(0xFFFFFFFF);
-                c.drawCircle(q.x - r * 0.35f, q.y - r * 0.38f + bob, r * 0.24f, p);
+                Pix.live(c, "gold", q.x, q.y + bob, r * 2.28f, r * 2.28f, 1, 0);
                 // a little twinkle
                 p.setColor(((int) (255 * tw) << 24) | 0xFFFFFF);
                 float sz = r * (0.9f + tw * 0.6f), th = r * 0.09f, kx = q.x + r * 0.6f, ky = q.y - r * 0.7f + bob;
@@ -844,10 +829,7 @@ public final class GameRenderer {
                     new int[]{0xCCE1F5FE, 0x8860B6D9, 0xCC0D3B57}, new float[]{0, 0.6f, 1}, Shader.TileMode.CLAMP));
             c.drawCircle(q.x, q.y + bob, r, p);
             p.setShader(null);
-            p.setColor(0xEEFFFFFF);
-            c.drawCircle(q.x - r * 0.35f, q.y - r * 0.38f + bob, r * 0.22f, p);
-            p.setColor(0x88FFFDE7);
-            c.drawCircle(q.x + r * 0.1f, q.y + r * 0.55f + bob, r * 0.25f, p);
+            Pix.live(c, "drop", q.x, q.y + bob, r * 2.12f, r * 2.12f, 1, 0);
         }
     }
 
@@ -869,24 +851,14 @@ public final class GameRenderer {
     }
 
     private void drawWiperArm(Canvas c, float px, float py, float ang, float len, int alpha) {
-        float dx = (float) Math.cos(ang), dy = -(float) Math.sin(ang);
-        p.setStrokeCap(Paint.Cap.ROUND);
-        p.setStyle(Paint.Style.STROKE);
-        // arm
-        p.setStrokeWidth(cs * 0.13f);
-        p.setColor((alpha << 24) | 0x202226);
-        c.drawLine(px, py, px + dx * len * 0.55f, py + dy * len * 0.55f, p);
-        // rubber blade
-        p.setStrokeWidth(cs * 0.22f);
-        p.setColor((alpha << 24) | 0x0A0A0C);
-        c.drawLine(px + dx * len * 0.12f, py + dy * len * 0.12f, px + dx * len, py + dy * len, p);
-        p.setStrokeWidth(cs * 0.05f);
-        p.setColor(((alpha * 90 / 255) << 24) | 0xFFFFFF);
-        c.drawLine(px + dx * len * 0.14f - dy * cs * 0.06f, py + dy * len * 0.14f + dx * cs * 0.06f,
-                px + dx * len * 0.98f - dy * cs * 0.06f, py + dy * len * 0.98f + dx * cs * 0.06f, p);
-        p.setStyle(Paint.Style.FILL);
-        p.setColor((alpha << 24) | 0x37474F);
-        c.drawCircle(px, py, cs * 0.28f, p);
+        float k = len / 4.12f;
+        c.save();
+        c.translate(px, py);
+        c.rotate((float) Math.toDegrees(-ang));
+        if (alpha > 200) { p.setColor(0x44000000); rf.set(len * 0.1f, cs * 0.02f, len, cs * 0.22f); c.drawRoundRect(rf, cs * 0.1f, cs * 0.1f, p); }
+        c.scale(1, Math.max(1, cs * 0.62f / (0.7f * k)));
+        Pix.live(c, "wiper", 2 * k, 0, 4.6f * k, 0.7f * k, alpha / 255f, 0);
+        c.restore();
     }
 
     private void drawCleaners(Canvas c) {
@@ -897,15 +869,7 @@ public final class GameRenderer {
             p.setColor(0xAAE0E0E0);
             c.drawLine(x0 + cs * 0.2f, y, x0 + cs * 0.2f, y - h, p);
             c.drawLine(x1 - cs * 0.2f, y, x1 - cs * 0.2f, y - h, p);
-            // squeegee handle and rubber
-            rf.set(x0, y - cs * 0.32f, x1, y - cs * 0.08f);
-            p.setAlpha(255);
-            p.setShader(new LinearGradient(0, rf.top, 0, rf.bottom, 0xFFFFC107, 0xFFB28704, Shader.TileMode.CLAMP));
-            c.drawRoundRect(rf, cs * 0.08f, cs * 0.08f, p);
-            p.setShader(null);
-            p.setColor(0xFF111111);
-            rf.set(x0 - cs * 0.05f, y - cs * 0.1f, x1 + cs * 0.05f, y + cs * 0.12f);
-            c.drawRoundRect(rf, cs * 0.05f, cs * 0.05f, p);
+            Pix.live(c, "squeegee", (x0 + x1) / 2, y - cs * 0.06f, (x1 - x0) * 4f / 3.86f, Math.max(cs * 0.62f, (x1 - x0) * 0.9f / 3.86f), 1, 0);
             // water it pushes along
             p.setColor(0x6690CAF9);
             c.drawRect(x0, y + cs * 0.12f, x1, y + cs * 0.22f, p);
@@ -930,13 +894,7 @@ public final class GameRenderer {
                     Scenes.glow(c, x, y, s * (1.8f - a), col);
                     break;
                 case P_HEART: {
-                    float hs = s * 0.8f;
-                    path.reset();
-                    path.moveTo(x, y + hs * 0.5f);
-                    path.cubicTo(x - hs, y - hs * 0.1f, x - hs * 0.4f, y - hs * 0.8f, x, y - hs * 0.25f);
-                    path.cubicTo(x + hs * 0.4f, y - hs * 0.8f, x + hs, y - hs * 0.1f, x, y + hs * 0.5f);
-                    p.setColor(col);
-                    c.drawPath(path, p);
+                    Pix.live(c, "heart", x, y, s * 2.3f, s * 2.3f, al / 255f, 0);
                     break;
                 }
                 case P_SPARK:
@@ -946,11 +904,9 @@ public final class GameRenderer {
                     break;
                 default:
                     p.setColor(col);
-                    c.drawCircle(x, y, s * (0.5f + 0.5f * a), p);
-                    if (q.type == P_SPLASH) {
-                        p.setColor((al << 24) | 0xFFFFFF);
-                        c.drawCircle(x - s * 0.2f, y - s * 0.2f, s * 0.15f, p);
-                    }
+                    float z = s * (0.5f + 0.5f * a);
+                    c.drawCircle(x, y, z, p);
+                    if (q.type == P_SPLASH) Pix.live(c, "drop", x, y, z * 2.1f, z * 2.1f, al / 255f, 0);
             }
         }
     }

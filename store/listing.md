@@ -44,6 +44,8 @@ The narrator, Deniz, his father, Grandma and Pip speak their lines aloud, each w
 
 One Drop is free and contains ads. Ads never appear in the middle of a pane.
 
+⭐ Buy once and turn off all ads for good. No subscription.
+
 ## Türkçe (tr-TR)
 
 **Uygulama adı:** One Drop – Bir Damla
@@ -82,6 +84,8 @@ Anlatıcı, Deniz, babası, büyükanne ve Şıpır sözlerini kendi sesleriyle 
 • 14 dil
 
 One Drop ücretsizdir ve reklam içerir. Reklamlar asla bir camın ortasında çıkmaz.
+
+⭐ 1 kez satın al, tüm reklamlar kalıcı olarak kapansın. Abonelik yok.
 
 ## Release notes 1.1.0
 

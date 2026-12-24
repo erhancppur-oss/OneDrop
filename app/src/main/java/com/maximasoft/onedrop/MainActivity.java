@@ -98,6 +98,10 @@ public class MainActivity extends AppCompatActivity {
         h3.leftMargin = Ui.dp(this, 10);
         row2.addView(Ui.button(this, getString(R.string.menu_about), false, v -> open(AboutActivity.class)), h3);
         col.addView(row2, Ui.wide(this, 12));
+        TextView noAds = Ui.button(this, RemoveAds.label(this), false, v -> RemoveAds.open(this));
+        if (!RemoveAds.owned()) col.addView(noAds, Ui.wide(this, 12));
+        adsChanged = owned -> noAds.setVisibility(owned ? View.GONE : View.VISIBLE);
+        RemoveAds.addListener(adsChanged);
 
         root.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         banner = new FrameLayout(this);
@@ -123,6 +127,8 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        RemoveAds.removeListener(adsChanged);
+        RemoveAds.close();
         super.onDestroy();
         background.release();
     }
@@ -190,6 +196,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private float rainNow = 0.6f;
+    private RemoveAds.Changed adsChanged;
 
     private void weatherResult(boolean ok, boolean raining) {
         if (isFinishing()) return;

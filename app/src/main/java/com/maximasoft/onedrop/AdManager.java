@@ -46,7 +46,24 @@ public final class AdManager {
     private static final Handler main = new Handler(Looper.getMainLooper());
     private static Context app;
 
+    private static final java.util.List<java.lang.ref.WeakReference<AdView>> banners = new java.util.ArrayList<>();
+
+    /** Called when the one-time purchase is made (or refunded): ads disappear at once. */
+    public static void onAdsRemoved(boolean owned) {
+        if (!owned) { if (ready()) { loadInterstitial(); loadRewarded(); } return; }
+        interstitial = null;
+        rewarded = null;
+        for (java.lang.ref.WeakReference<AdView> w : banners) {
+            AdView v = w.get();
+            if (v == null) continue;
+            if (v.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) v.getParent()).removeView(v);
+            v.destroy();
+        }
+        banners.clear();
+    }
+
     public static void gatherConsent(Activity a) {
+        if (RemoveAds.owned()) return; // buyers are never asked about ads and the ads SDK is not started
         app = a.getApplicationContext();
         consent = UserMessagingPlatform.getConsentInformation(a);
         ConsentRequestParameters params = new ConsentRequestParameters.Builder().build();
@@ -79,6 +96,7 @@ public final class AdManager {
 
     // ---- banner ----
     public static AdView loadBanner(Activity a, FrameLayout container) {
+        if (RemoveAds.owned()) { container.removeAllViews(); return null; }
         if (!ready()) {
             main.postDelayed(() -> { if (!a.isFinishing()) loadBanner(a, container); }, 1500);
             return null;
@@ -90,13 +108,14 @@ public final class AdManager {
         int widthDp = (int) (dm.widthPixels / dm.density);
         view.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(a, widthDp));
         container.addView(view);
+        banners.add(new java.lang.ref.WeakReference<>(view));
         view.loadAd(new AdRequest.Builder().build());
         return view;
     }
 
     // ---- interstitial ----
     private static void loadInterstitial() {
-        if (!ready() || interstitial != null || loadingInter) return;
+        if (RemoveAds.owned() || !ready() || interstitial != null || loadingInter) return;
         loadingInter = true;
         InterstitialAd.load(app, BuildConfig.AD_INTERSTITIAL, new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
             @Override public void onAdLoaded(@NonNull InterstitialAd ad) { interstitial = ad; loadingInter = false; }
@@ -106,6 +125,7 @@ public final class AdManager {
 
     /** Called when a level ends; occasionally shows an interstitial, then runs {@code after}. */
     public static void onLevelEnd(Activity a, int levelNumber, Runnable after) {
+        if (RemoveAds.owned()) { after.run(); return; }
         levelEnds++;
         long now = SystemClock.elapsedRealtime();
         boolean due = levelNumber > 3 && levelEnds >= LEVELS_BETWEEN_INTERSTITIALS && now - lastInterstitial > INTERSTITIAL_GAP_MS;
@@ -127,7 +147,7 @@ public final class AdManager {
 
     // ---- rewarded ----
     private static void loadRewarded() {
-        if (!ready() || rewarded != null || loadingRewarded) return;
+        if (RemoveAds.owned() || !ready() || rewarded != null || loadingRewarded) return;
         loadingRewarded = true;
         RewardedAd.load(app, BuildConfig.AD_REWARDED, new AdRequest.Builder().build(), new RewardedAdLoadCallback() {
             @Override public void onAdLoaded(@NonNull RewardedAd ad) { rewarded = ad; loadingRewarded = false; }
@@ -136,11 +156,13 @@ public final class AdManager {
     }
 
     public static boolean rewardedReady() {
+        if (RemoveAds.owned()) return true; // the reward comes without a video
         if (rewarded == null) loadRewarded();
         return rewarded != null;
     }
 
     public static void showRewarded(Activity a, Runnable onReward, Runnable onClosed) {
+        if (RemoveAds.owned()) { onReward.run(); return; }
         RewardedAd ad = rewarded;
         if (ad == null) { loadRewarded(); onClosed.run(); return; }
         rewarded = null;

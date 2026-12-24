@@ -1,5 +1,6 @@
 package com.maximasoft.onedrop.render;
 
+import com.maximasoft.onedrop.Pix;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
@@ -77,11 +78,6 @@ public final class DropArt {
         p.setShader(new RadialGradient(x - r * 0.15f, y - r * 0.1f, r * 1.25f,
                 new int[]{0x00000000, 0x00000000, 0x40002030, 0x99001020}, new float[]{0, 0.55f, 0.85f, 1}, Shader.TileMode.CLAMP));
         c.drawCircle(x, y, r * 1.6f, p);
-        // caustic: light focused at the bottom
-        p.setAlpha(255);
-        p.setShader(new RadialGradient(x + r * 0.05f, y + r * 0.62f, r * 0.55f, 0xAAFFFBE8, 0x00FFFBE8, Shader.TileMode.CLAMP));
-        c.drawCircle(x, y + r * 0.6f, r * 0.6f, p);
-        p.setShader(null);
         c.restore();
 
         // thin dark outline
@@ -91,17 +87,10 @@ public final class DropArt {
         c.drawPath(shape, p);
         p.setStyle(Paint.Style.FILL);
 
-        // specular highlight (window light), stays up-left whatever the motion
-        c.save();
-        c.rotate(-35, x - r * 0.38f, y - r * 0.42f);
-        p.setColor(0xE6FFFFFF);
-        rf.set(x - r * 0.62f, y - r * 0.55f, x - r * 0.14f, y - r * 0.29f);
-        c.drawOval(rf, p);
-        c.restore();
-        p.setColor(0xCCFFFFFF);
-        c.drawCircle(x - r * 0.18f, y - r * 0.58f, r * 0.07f, p);
-        p.setColor(0x55FFFFFF);
-        c.drawCircle(x + r * 0.5f, y + r * 0.35f, r * 0.06f, p);
+        // path-traced light on the water: window reflections, bright rim, caustic; keeps its direction while the body stretches
+        float kx = 1 + (sx - 1) * Math.abs((float) Math.cos(Math.toRadians(ang))) + (sy - 1) * Math.abs((float) Math.sin(Math.toRadians(ang)));
+        float ky = 1 + (sx - 1) * Math.abs((float) Math.sin(Math.toRadians(ang))) + (sy - 1) * Math.abs((float) Math.cos(Math.toRadians(ang)));
+        Pix.live(c, "drop", x, y, r * 2.14f * kx, r * 2.14f * ky, 1, 0);
 
         if (eyes && r > 6) drawFace(c, x, y, r, vx, vy, blink, mood);
     }
@@ -112,16 +101,7 @@ public final class DropArt {
         float ey = y + r * 0.02f + ly;
         float ew = r * 0.12f, eh = r * 0.17f;
         if (blink < 0) eh *= 0.15f;
-        p.setColor(0xFF0B2540);
-        for (int s = -1; s <= 1; s += 2) {
-            float ex = x + s * r * 0.27f + lx;
-            rf.set(ex - ew, ey - eh, ex + ew, ey + eh);
-            c.drawOval(rf, p);
-        }
-        if (blink >= 0) {
-            p.setColor(0xFFFFFFFF);
-            for (int s = -1; s <= 1; s += 2) c.drawCircle(x + s * r * 0.27f + lx + ew * 0.35f, ey - eh * 0.45f, ew * 0.38f, p);
-        }
+        for (int s = -1; s <= 1; s += 2) Pix.live(c, "eye", x + s * r * 0.27f + lx, ey, ew * 3.03f, eh * 2.17f, 1, 0);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeWidth(Math.max(1.2f, r * 0.045f));
@@ -153,10 +133,9 @@ public final class DropArt {
     public static void speck(Canvas c, float x, float y, float r, Paint q, int alpha) {
         q.setColor((alpha * 0x30 / 255) << 24 | 0x001018);
         c.drawCircle(x + r * 0.15f, y + r * 0.2f, r, q);
-        q.setColor((alpha * 0x40 / 255) << 24 | 0xDDF4FF);
+        q.setColor((alpha * 0x34 / 255) << 24 | 0xDDF4FF);
         c.drawCircle(x, y, r, q);
-        q.setColor((alpha * 0xCC / 255) << 24 | 0xFFFFFF);
-        c.drawCircle(x - r * 0.35f, y - r * 0.35f, r * 0.3f, q);
+        Pix.live(c, "drops", x, y, r * 2.2f, r * 2.2f, alpha / 255f, 0);
     }
 
     private DropArt() {}

@@ -327,12 +327,7 @@ public final class CutsceneView extends View {
     }
 
     private void heart(Canvas c, float x, float y, float s, int color) {
-        path.reset();
-        path.moveTo(x, y + s * 0.5f);
-        path.cubicTo(x - s, y - s * 0.1f, x - s * 0.4f, y - s * 0.8f, x, y - s * 0.25f);
-        path.cubicTo(x + s * 0.4f, y - s * 0.8f, x + s, y - s * 0.1f, x, y + s * 0.5f);
-        p.setColor(color);
-        c.drawPath(path, p);
+        com.maximasoft.onedrop.Pix.live(c, "heart", x, y, s * 2.3f, s * 2.3f, (color >>> 24) / 255f, 0);
     }
 
     private static float ease(float v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
